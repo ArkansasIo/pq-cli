@@ -4,7 +4,8 @@ from pqcli.rpg.economy import Market, MarketOrder, Wallet
 from pqcli.rpg.enums import ClassId
 from pqcli.rpg.instances import InstanceService
 from pqcli.rpg.multiplayer import Guild, MemberRole, Party
-from pqcli.rpg.persistence import DomainSnapshot
+from pqcli.rpg.character import Character
+from pqcli.rpg.persistence import load_json, save_json
 from pqcli.rpg.progression import Progression, TalentNode, TalentTree, xp_required
 from pqcli.rpg.quests import Objective, Quest, QuestLog
 from pqcli.rpg.seasons import SeasonDef, SeasonProgress, SeasonReward
@@ -93,10 +94,13 @@ def test_instance_service_lifecycle() -> None:
     assert service.get(instance.instance_id).state == "completed"
 
 
-def test_season_reward_claim_and_snapshot_roundtrip() -> None:
+def test_season_reward_claim_and_versioned_save_roundtrip(tmp_path) -> None:
     season = SeasonDef("s1", "Season One", 100, 1000, 10, (SeasonReward(2, "mount"),))
     progress = SeasonProgress("s1")
     progress.grant_xp(1000)
     assert progress.claim(season, "mount", 200) == "mount"
-    snapshot = DomainSnapshot(1, "hero", {"level": 10})
-    assert DomainSnapshot.from_json(snapshot.to_json()) == snapshot
+    path = tmp_path / "rpg-save.json"
+    save_json(path, [Character("hero")])
+    payload = load_json(path)
+    assert payload["schema_version"] == 1
+    assert payload["characters"][0]["name"] == "hero"
