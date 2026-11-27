@@ -5,6 +5,16 @@ Progress Quest simulation so they can be adopted incrementally.
 """
 
 from .character import Character
+from .abilities import AbilityDef, AbilityKind, AbilityLoadout, AbilityState
+from .crafting import CraftingBook, Material, Recipe
+from .economy import Market, MarketOrder, Wallet
+from .instances import Instance, InstanceService
+from .multiplayer import FriendList, Guild, MemberRole, Party
+from .persistence import DomainSnapshot
+from .progression import Progression, TalentNode, TalentTree, xp_required
+from .quests import Objective, Quest, QuestLog
+from .seasons import SeasonDef, SeasonProgress, SeasonReward
+from .world import Biome, World, Zone
 from .combat import CombatEngine, CombatResult
 from .effects import EffectDef, EffectHost
 from .enemies import BossData, Enemy, EnemyRank, EnemyTier, spawn_enemy
@@ -30,6 +40,36 @@ from .expansion_content import (
 )
 
 __all__ = [
+    "AbilityDef",
+    "AbilityKind",
+    "AbilityLoadout",
+    "AbilityState",
+    "CraftingBook",
+    "Material",
+    "Recipe",
+    "Market",
+    "MarketOrder",
+    "Wallet",
+    "Instance",
+    "InstanceService",
+    "FriendList",
+    "Guild",
+    "MemberRole",
+    "Party",
+    "DomainSnapshot",
+    "Progression",
+    "TalentNode",
+    "TalentTree",
+    "xp_required",
+    "Objective",
+    "Quest",
+    "QuestLog",
+    "SeasonDef",
+    "SeasonProgress",
+    "SeasonReward",
+    "Biome",
+    "World",
+    "Zone",
     "ALL_GEAR",
     "ARMOR",
     "MONSTERS",
