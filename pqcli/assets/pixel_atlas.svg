@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="256" viewBox="0 0 640 256" shape-rendering="crispEdges">
+<title>PQ-CLI original pixel art starter atlas</title>
+<rect width="640" height="256" fill="#101426"/>
+<g stroke="#d7a84a" stroke-width="2" fill="none"><rect x="8" y="8" width="624" height="240"/><path d="M8 84H632M8 164H632"/></g>
+<!-- heroes -->
+<g transform="translate(24 20)">
+<g fill="#d8dce8"><rect x="12" y="0" width="20" height="12"/><rect x="8" y="12" width="28" height="28"/><rect x="4" y="40" width="12" height="24"/><rect x="28" y="40" width="12" height="24"/></g><g fill="#4267a8"><rect x="12" y="16" width="20" height="20"/><rect x="0" y="20" width="8" height="30"/><rect x="36" y="20" width="8" height="30"/></g>
+<g transform="translate(76 0)" fill="#6b4a9d"><rect x="12" y="0" width="20" height="12"/><rect x="8" y="12" width="28" height="28"/><rect x="4" y="40" width="12" height="24"/><rect x="28" y="40" width="12" height="24"/><path d="M4 4L20 -8L40 4Z"/></g>
+<g transform="translate(152 0)" fill="#4d985a"><rect x="12" y="0" width="20" height="12"/><rect x="8" y="12" width="28" height="28"/><rect x="4" y="40" width="12" height="24"/><rect x="28" y="40" width="12" height="24"/></g>
+<g transform="translate(228 0)" fill="#c59a58"><rect x="12" y="0" width="20" height="12"/><rect x="8" y="12" width="28" height="28"/><rect x="4" y="40" width="12" height="24"/><rect x="28" y="40" width="12" height="24"/></g>
+<g transform="translate(304 0)" fill="#5e667d"><rect x="12" y="0" width="20" height="12"/><rect x="8" y="12" width="28" height="28"/><rect x="4" y="40" width="12" height="24"/><rect x="28" y="40" width="12" height="24"/></g>
+</g>
+<!-- monsters -->
+<g transform="translate(24 96)">
+<g fill="#65bd68"><rect x="8" y="20" width="36" height="28"/><rect x="0" y="32" width="52" height="20"/><rect x="12" y="12" width="8" height="8"/><rect x="32" y="12" width="8" height="8"/></g><g fill="#e9f4d8"><rect x="12" y="28" width="6" height="6"/><rect x="34" y="28" width="6" height="6"/></g>
+<g transform="translate(88 0)" fill="#a7a7b8"><rect x="12" y="0" width="24" height="16"/><rect x="4" y="16" width="40" height="36"/><rect x="0" y="24" width="8" height="28"/><rect x="40" y="24" width="8" height="28"/></g>
+<g transform="translate(176 0)" fill="#a94d43"><path d="M24 0L4 16L12 32L0 48L24 42L48 48L36 32L44 16Z"/><path d="M12 16L-4 4L4 28M36 16L52 4L44 28" fill="#e2a34d"/></g>
+<g transform="translate(264 0)" fill="#6d78a6"><rect x="16" y="0" width="20" height="16"/><rect x="8" y="16" width="36" height="36"/><path d="M8 20L-4 4L4 40M44 20L56 4L48 40"/></g>
+<g transform="translate(352 0)" fill="#d5bb76"><rect x="12" y="0" width="28" height="16"/><rect x="4" y="16" width="44" height="36"/><rect x="0" y="24" width="8" height="28"/><rect x="44" y="24" width="8" height="28"/></g>
+</g>
+<!-- weapons -->
+<g transform="translate(24 184)" stroke="#d8dce8" stroke-width="6"><path d="M8 48L52 0M36 50L28 60"/><path d="M96 48L140 0" stroke="#c58b42"/><path d="M124 50L116 60"/><path d="M184 48L228 0" stroke="#8e9dc0"/><path d="M212 50L204 60"/><path d="M272 48L316 0" stroke="#d7a84a"/><path d="M300 50L292 60"/><path d="M360 48L404 0" stroke="#9c6bba"/><path d="M388 50L380 60"/></g>
+<g fill="#d7a84a"><rect x="470" y="190" width="132" height="10"/><rect x="470" y="208" width="112" height="10" fill="#a44d48"/><rect x="470" y="226" width="88" height="10" fill="#4c82c2"/></g>
+</svg>
