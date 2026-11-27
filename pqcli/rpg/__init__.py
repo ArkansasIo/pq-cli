@@ -5,6 +5,10 @@ Progress Quest simulation so they can be adopted incrementally.
 """
 
 from .character import Character
+from .achievements import Achievement, AchievementBook
+from .factions import Faction, ReputationBook
+from .mail import MailAttachment, MailMessage, MailService
+from .pvp import PvPRating, PvPSeason
 from .abilities import AbilityDef, AbilityKind, AbilityLoadout, AbilityState
 from .crafting import CraftingBook, Material, Recipe
 from .economy import Market, MarketOrder, Wallet
@@ -40,6 +44,15 @@ from .expansion_content import (
 )
 
 __all__ = [
+    "Achievement",
+    "AchievementBook",
+    "Faction",
+    "ReputationBook",
+    "MailAttachment",
+    "MailMessage",
+    "MailService",
+    "PvPRating",
+    "PvPSeason",
     "AbilityDef",
     "AbilityKind",
     "AbilityLoadout",
