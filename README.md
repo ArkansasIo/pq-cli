@@ -4,6 +4,12 @@
 
 Relive the great adventure… this time in the terminal realm!
 
+## Project site
+
+- [Browser edition](https://arkansasio.github.io/pq-cli/)
+- [ARPG / MMORPG systems documentation](https://arkansasio.github.io/pq-cli/guide.html)
+
+
 - Progress Quest site:  http://progressquest.com/
 - Online version:       http://progressquest.com/play/
 - Original version:     https://bitbucket.org/grumdrig/pq
