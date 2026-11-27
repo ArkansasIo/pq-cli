@@ -1,10 +1,10 @@
-from pqcli.rpg.abilities import AbilityDef, AbilityKind, AbilityLoadout, AbilityState
+from pqcli.rpg.abilities import AbilityDef, AbilityLoadout, AbilityState
+from pqcli.rpg.character import Character
 from pqcli.rpg.crafting import CraftingBook, Recipe
 from pqcli.rpg.economy import Market, MarketOrder, Wallet
 from pqcli.rpg.enums import ClassId
 from pqcli.rpg.instances import InstanceService
 from pqcli.rpg.multiplayer import Guild, MemberRole, Party
-from pqcli.rpg.character import Character
 from pqcli.rpg.persistence import load_json, save_json
 from pqcli.rpg.progression import Progression, TalentNode, TalentTree, xp_required
 from pqcli.rpg.quests import Objective, Quest, QuestLog
@@ -41,7 +41,10 @@ def test_ability_cooldown_and_loadout() -> None:
 
 
 def test_quest_lifecycle() -> None:
-    quest = Quest("hunt", "Wolf Hunt", "Defeat two wolves", objectives=[Objective("wolves", "Defeat wolves", 2)])
+    quest = Quest(
+        "hunt", "Wolf Hunt", "Defeat two wolves",
+        objectives=[Objective("wolves", "Defeat wolves", 2)],
+    )
     log = QuestLog()
     assert log.accept(quest)
     assert quest.update("wolves")
@@ -70,7 +73,9 @@ def test_party_and_guild_permissions() -> None:
 
 def test_crafting_recipe_requirements() -> None:
     book = CraftingBook(profession_levels={"smithing": 10})
-    book.learn(Recipe("iron_sword", "Iron Sword", "smithing", 5, {"iron": 3}, "sword"))
+    book.learn(Recipe(
+        "iron_sword", "Iron Sword", "smithing", 5, {"iron": 3}, "sword"
+    ))
     assert book.can_craft("iron_sword", {"iron": 3})
     assert not book.can_craft("iron_sword", {"iron": 2})
 
@@ -95,7 +100,9 @@ def test_instance_service_lifecycle() -> None:
 
 
 def test_season_reward_claim_and_versioned_save_roundtrip(tmp_path) -> None:
-    season = SeasonDef("s1", "Season One", 100, 1000, 10, (SeasonReward(2, "mount"),))
+    season = SeasonDef(
+        "s1", "Season One", 100, 1000, 10, (SeasonReward(2, "mount"),)
+    )
     progress = SeasonProgress("s1")
     progress.grant_xp(1000)
     assert progress.claim(season, "mount", 200) == "mount"
