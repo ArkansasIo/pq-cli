@@ -3,22 +3,25 @@
   "asset_pipeline": "source-sheet-to-sprite",
   "source_sheets": [
     {
-      "id": "characters_monsters_items_tiles_ui",
-      "filename": "characters_monsters_items_tiles_ui.png",
+      "id": "character_monster_item_tile_ui_sheet",
+      "source_filename": "a_clean_pixel_art_sprite_sheet_on_a_dark_navy_back.png",
+      "repository_filename": "characters_monsters_items_tiles_ui.png",
       "width": 1536,
       "height": 1024,
       "groups": ["characters", "monsters", "weapons", "armor", "consumables", "terrain", "hud", "ui_frames"]
     },
     {
-      "id": "environment_dungeon_biomes",
-      "filename": "environment_dungeon_biomes.png",
+      "id": "environment_dungeon_biomes_sheet",
+      "source_filename": "a_huge_detailed_8_bit_16_bit_pixel_art_game_asset.png",
+      "repository_filename": "environment_dungeon_biomes.png",
       "width": 1536,
       "height": 1024,
       "groups": ["environment", "dungeons", "biomes", "terrain"]
     },
     {
-      "id": "fantasy_game_asset_sheet",
-      "filename": "fantasy_game_asset_sheet.png",
+      "id": "supplementary_fantasy_asset_sheet",
+      "source_filename": "a_huge_detailed_pixel_art_game_asset_sheet_on_a_d.png",
+      "repository_filename": "fantasy_game_asset_sheet.png",
       "width": 1536,
       "height": 1024,
       "groups": ["fantasy_items", "world_art", "supplementary_sprites"]
@@ -26,7 +29,8 @@
   ],
   "runtime_atlas": "pixel_atlas.svg",
   "notes": [
-    "Source PNGs are not yet copied into this repository.",
+    "The source image files are present in the conversation upload but have not yet been committed as binary repository files.",
+    "Repository filenames are proposed normalized names; preserve the source_filename mapping during import.",
     "Crop rectangles must be verified before sprite extraction.",
     "All runtime sprite identifiers should be stable and unique."
   ]
