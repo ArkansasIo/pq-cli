@@ -14,7 +14,7 @@ from .crafting import CraftingBook, Material, Recipe
 from .economy import Market, MarketOrder, Wallet
 from .instances import Instance, InstanceService
 from .multiplayer import FriendList, Guild, MemberRole, Party
-from .persistence import DomainSnapshot
+from .persistence import encode_character, load_json, save_json
 from .progression import Progression, TalentNode, TalentTree, xp_required
 from .quests import Objective, Quest, QuestLog
 from .seasons import SeasonDef, SeasonProgress, SeasonReward
@@ -69,7 +69,9 @@ __all__ = [
     "Guild",
     "MemberRole",
     "Party",
-    "DomainSnapshot",
+    "encode_character",
+    "load_json",
+    "save_json",
     "Progression",
     "TalentNode",
     "TalentTree",
