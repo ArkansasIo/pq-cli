@@ -59,3 +59,14 @@ def test_import_rejects_untrusted_loadout_and_schema():
     payload["schema_version"] = 999
     with pytest.raises(ValueError, match="schema"):
         import_fortress_state(payload)
+
+
+def test_import_rejects_locked_current_floor_and_non_boolean_elimination():
+    payload = export_fortress_state(FortressProgress("hero"))
+    payload["current_floor"] = 2
+    with pytest.raises(ValueError, match="not unlocked"):
+        import_fortress_state(payload)
+    payload = export_fortress_state(FortressProgress("hero"))
+    payload["hardcore_eliminated"] = "false"
+    with pytest.raises(ValueError, match="boolean"):
+        import_fortress_state(payload)
