@@ -1,10 +1,10 @@
-# PQ-CLI Browser GUI API
+# Auto Battle Browser GUI API
 
 The browser edition exposes a modular navigation and panel API at `window.PQGUI`.
 
 ## Included interface structure
 
-The GUI workspace currently defines 11 modules, 52 subpages and 156 generated panel/subpanel entry points:
+The GUI workspace currently defines 12 modules, 61 subpages and 180+ generated panel/subpanel entry points:
 
 - Character: profile, attributes, talents, skills, reputation and companions.
 - Inventory & Gear: bags, equipment, armory, Elden Ring item library, enhancement and runes.
