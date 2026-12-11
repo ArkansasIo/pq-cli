@@ -121,3 +121,7 @@ from .fortress_events import (
 from .fortress_rewards import (
     FloorRewardTable, FortressReward, RewardLedger, rewards_for_floor,
 )
+
+from .fortress_persistence import (
+    FORTRESS_SAVE_SCHEMA, export_fortress_state, import_fortress_state,
+)
