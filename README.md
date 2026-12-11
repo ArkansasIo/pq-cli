@@ -19,7 +19,9 @@
 - Browser character creation and local progression.
 - Browser inventory, equipment, crafting, activities and save import/export.
 - Searchable equipment and item reference catalogue.
-- Responsive browser GUI with navigable modules, subpages and local detail panels.
+- Responsive browser GUI with 12 modules, 61 detailed subpages and 244 contextual panel entry points.
+- Expanded system dossiers, data dictionaries, mechanics notes, compatibility boundaries and persistent local QA checklists.
+- Local per-panel implementation notes and the `PQGUI.getSystemDossier` API.
 
 ### RPG systems library
 - Character attributes, derived stats, resources, classes and specializations.
