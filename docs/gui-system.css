@@ -211,3 +211,26 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .gui-page-intro{padding:4px 7px!important}
  .gui-kpi>div{padding:6px!important}
 }
+
+/* Final layout pass: compact top alignment and a true in-game build footer. */
+main{max-width:1500px;padding:10px 16px}
+.mast{padding:6px 0 9px;margin:0 0 9px}
+#game{min-width:0}
+#game .shelltop{margin:0 0 8px;padding:7px 10px;min-height:38px}
+#game .layout{display:grid!important;grid-template-columns:minmax(235px,270px) minmax(0,1fr)!important;grid-template-areas:"navigation content"!important;gap:10px!important;align-items:start!important}
+#game .layout>.menu{position:sticky;top:8px;max-height:calc(100dvh - 16px);overflow:auto;padding:10px}
+#game .layout>.maincol{display:grid;align-content:start;gap:8px;min-width:0}
+#game .maincol>.box{padding:10px}
+#game .maincol>.box:first-child{margin:0}
+#game .maincol .topstats{margin-top:6px!important;gap:6px}
+#game .maincol .metric{padding:7px}
+#game .shellfoot{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin:8px 0 0;padding:8px 10px;border:1px solid #49443a;border-top:2px solid #8d815f;background:linear-gradient(90deg,#171b1f,#22201b,#171b1f);font-size:.72rem}
+#game .shellfoot span{white-space:normal}
+#game .shellfoot a{color:#d8bd83;text-decoration:none}
+#game .shellfoot a:hover{text-decoration:underline}
+@media(max-width:760px){
+ main{padding:7px}
+ #game .layout{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"navigation" "content"!important;gap:7px!important}
+ #game .layout>.menu{position:relative;top:auto;max-height:34vh;overflow:auto}
+ #game .shellfoot{justify-content:flex-start}
+}
