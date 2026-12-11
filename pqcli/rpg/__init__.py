@@ -44,7 +44,11 @@ from .items import Inventory, Item
 from .mail import MailAttachment, MailMessage, MailService
 from .multiplayer import FriendList, Guild, MemberRole, Party
 from .persistence import encode_character, load_json, save_json
-from .progression import Progression, TalentNode, TalentTree, xp_required
+from .progression import (
+    LEVEL_BANDS, LEVEL_MILESTONES, LEVEL_CAP, LevelBand, LevelMilestone,
+    Progression, TalentNode, TalentTree, get_level_band, get_level_milestone,
+    xp_required,
+)
 from .pvp import PvPRating, PvPSeason
 from .quests import Objective, Quest, QuestLog
 from .seasons import SeasonDef, SeasonProgress, SeasonReward
