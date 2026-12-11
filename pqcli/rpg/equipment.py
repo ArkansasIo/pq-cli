@@ -29,26 +29,30 @@ class ItemKind(StrEnum):
 
 
 class WeaponClass(StrEnum):
-    # Melee
+    """The 23 supported weapon families used by equipment and class training."""
     GREATSWORD = "greatsword"
     LONGSWORD = "longsword"
+    SHORTSWORD = "shortsword"
+    RAPIER = "rapier"
+    KATANA = "katana"
+    SCIMITAR = "scimitar"
     AXE = "axe"
+    GREATAXE = "greataxe"
     MACE = "mace"
+    WARHAMMER = "warhammer"
     SPEAR = "spear"
+    POLEARM = "polearm"
     DAGGER = "dagger"
     FIST = "fist"
     SCYTHE = "scythe"
-    # Ranged
     BOW = "bow"
     CROSSBOW = "crossbow"
     GUN = "gun"
     THROWING = "throwing"
-    # Magic / hybrid
     STAFF = "staff"
     WAND = "wand"
     TOME = "tome"
     CATALYST = "catalyst"
-    RELIC = "relic"
 
 
 class ArmorWeight(StrEnum):
