@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "catalog_id": "spells",
+  "source": {
+    "kind": "original",
+    "license": "Original ArkansasIo game data",
+    "attribution": "Auto Battle / ArkansasIo",
+    "notes": "Original game data; no paid sourcebook text or artwork."
+  },
+  "records": [
+    {
+      "id": "spell_warding_rune",
+      "name": "Warding Rune",
+      "school": "abjuration",
+      "form": "shield",
+      "delivery": "ward",
+      "resource": "mana",
+      "cost": 12,
+      "min_level": 1,
+      "effects": [
+        "shield"
+      ]
+    },
+    {
+      "id": "spell_solar_lance",
+      "name": "Solar Lance",
+      "school": "celestial",
+      "form": "damage",
+      "delivery": "projectile",
+      "resource": "faith",
+      "cost": 18,
+      "min_level": 8,
+      "effects": [
+        "burn"
+      ]
+    },
+    {
+      "id": "spell_void_snare",
+      "name": "Void Snare",
+      "school": "void",
+      "form": "control",
+      "delivery": "trap",
+      "resource": "essence",
+      "cost": 22,
+      "min_level": 12,
+      "effects": [
+        "root",
+        "vulnerable"
+      ]
+    },
+    {
+      "id": "spell_tempest_chain",
+      "name": "Tempest Chain",
+      "school": "storm",
+      "form": "damage",
+      "delivery": "line",
+      "resource": "mana",
+      "cost": 25,
+      "min_level": 15,
+      "effects": [
+        "shock"
+      ]
+    }
+  ]
+}
