@@ -25,7 +25,6 @@ dependencies = [
 
 [project.optional-dependencies]
 windows = ["windows-curses>=2.3.0,<3.0.0"]
-mysql = ["mysql-connector-python>=8.3,<10"]
 
 [project.urls]
 Repository = "https://github.com/rr-/pq-cli.git"
