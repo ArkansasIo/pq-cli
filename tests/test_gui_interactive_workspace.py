@@ -26,7 +26,7 @@ def test_left_navigation_and_responsive_right_work_area_are_defined():
 
 def test_all_workspace_tabs_have_real_interaction_handlers():
     for tab in ("overview", "manage", "records", "history"):
-        assert f'data-ab-tab="{tab}"' in JS
+        assert f'{tab}:"' in JS
     for action in (
         "add", "delete", "toggle-status", "equip", "save",
         "allocate", "queue", "discover",
@@ -42,6 +42,6 @@ def test_character_inventory_and_gameplay_state_are_persisted_locally():
 
 
 def test_navigation_covers_all_registered_game_modules():
-    assert "window.PQGUI.modules" in JS
+    assert "groups=()=>window.PQGUI?.modules" in JS
     assert "window.PQGUI.navigate" in JS
     assert "data-gui-page" in JS
