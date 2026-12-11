@@ -85,13 +85,13 @@ renderAttributes();renderInventory();renderEquipment();renderSkills();renderWorl
 }
 function renderAttributes(){let a=s.stats;let labels=window.PQMMO?PQMMO.ATTRIBUTE_LABELS:{strength:"Strength",dexterity:"Dexterity",constitution:"Constitution",intelligence:"Intelligence",wisdom:"Wisdom",vitality:"Vitality",spirit:"Spirit",luck:"Luck",willpower:"Willpower",charisma:"Charisma"};let arr=Object.keys(labels).map(k=>[labels[k],a[k]||10]);$("attributes").innerHTML=arr.map(x=>'<div class="metric">'+x[0]+'<strong>'+x[1]+'</strong></div>').join("");let d=combatStats();$("derived").innerHTML=[["Attack",attackPower()],["Spell power",d.spellPower],["Maximum HP",maxHp()],["Maximum MP",d.maxMp],["Armor",d.armor],["Magic resistance",d.magicResist],["Critical chance",(d.critChance*100).toFixed(1)+"%"],["Dodge chance",(d.dodgeChance*100).toFixed(1)+"%"],["Block chance",(d.blockChance*100).toFixed(1)+"%"],["Haste",d.haste],["Movement speed",d.moveSpeed||1],["Life steal",(d.lifeSteal*100).toFixed(1)+"%"],["Talent points",s.talentPoints]].map(x=>'<div class="item"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join("");let options=({Fighter:["Vanguard","Berserker","Sentinel"],Wizard:["Arcanist","Elementalist","Sage"],Rogue:["Assassin","Shadow","Trickster"],Cleric:["Templar","Oracle","Warden"],Ranger:["Beastmaster","Pathfinder","Sharpshooter"]})[s.klass]||["Vanguard"];if(!$("subclass").options.length||![...$("subclass").options].some(o=>o.value===s.subclass))$("subclass").innerHTML=options.map(x=>'<option>'+x+'</option>').join("");$("subclass").value=s.subclass}
 function itemName(it){return it.name+" · "+(it.rarity||"Common")+" · iLvl "+(it.itemLevel||1)+" · Power "+(it.power||0)}
-function renderInventory(){let out=[];s.items.forEach(it=>out.push('<div class="item"><div><strong>'+itemName(it)+'</strong><p class="small">'+(it.type||"Equipment")+(it.id===s.equipped?" · Equipped":"")+'</p></div><div class="row"><button data-equip="'+it.id+'">Equip</button><button data-sell="'+it.id+'">Sell</button></div></div>'));Object.entries(s.materials).forEach(([k,v])=>out.push('<div class="item"><span>'+k[0].toUpperCase()+k.slice(1)+' material</span><strong>'+v+'</strong></div>'));$("inventory").innerHTML=out.join("")||'<p class="small">Inventory is empty. Defeat monsters to find loot.</p>'}
+function renderInventory(){let out=[];s.items.forEach(it=>{const canEquip=["weapon","head","chest","legs","hands","feet","accessory","offhand"].includes(it.slot);out.push('<div class="item"><div><strong>'+itemName(it)+'</strong><p class="small">'+(it.type||"Equipment")+(it.id===s.equipped?" · Equipped":"")+'</p></div><div class="row">'+(canEquip?'<button data-equip="'+it.id+'">Equip</button>':'')+'<button data-sell="'+it.id+'">Sell</button></div></div>')});Object.entries(s.materials).forEach(([k,v])=>out.push('<div class="item"><span>'+k[0].toUpperCase()+k.slice(1)+' material</span><strong>'+v+'</strong></div>'));$("inventory").innerHTML=out.join("")||'<p class="small">Inventory is empty. Defeat monsters to find loot.</p>'}
 function renderEquipment(){
 if(!s.equipmentSlots)s.equipmentSlots={};
 const slots=["weapon","head","chest","legs","hands","feet","accessory","offhand"];
 const labels={weapon:"Weapon",head:"Head",chest:"Chest",legs:"Legs",hands:"Hands",feet:"Feet",accessory:"Accessory",offhand:"Off-hand"};
 const slotRows=slots.map(slot=>{const id=s.equipmentSlots[slot]||(slot==="weapon"?s.equipped:null);const it=s.items.find(x=>x.id===id);return '<div class="item"><div><strong>'+labels[slot]+'</strong><p class="small">'+(it?itemName(it):"Empty slot")+'</p></div>'+(it?'<button data-unequip="'+slot+'">Unequip</button>':'<span class="small">Empty</span>')+'</div>'}).join("");
-const inventory=s.items.map(it=>'<div class="item"><div><strong>'+itemName(it)+'</strong><p class="small">'+(it.slot?labels[it.slot]||it.slot:"General gear")+'</p></div><button data-equip="'+it.id+'">Equip</button></div>').join("");
+const inventory=s.items.filter(it=>slots.includes(it.slot)).map(it=>'<div class="item"><div><strong>'+itemName(it)+'</strong><p class="small">'+(it.slot?labels[it.slot]||it.slot:"General gear")+'</p></div><button data-equip="'+it.id+'">Equip</button></div>').join("");
 $("equipment").innerHTML='<h3>Equipment Slots</h3>'+slotRows+'<h3>Available Gear</h3>'+(inventory||'<p class="small">No equipment collected yet.</p>');
 }
 function renderSkills(){let defs=[["strike","Power Strike","Increase attack power by 2 per rank.",2],["guard","Iron Guard","Reduce incoming damage by 1 per rank.",1],["fortune","Fortune","Improve critical chance and material finds.",1]];$("skills").innerHTML=defs.map(d=>'<div class="item"><div><strong>'+d[1]+' · Rank '+s.skills[d[0]]+'</strong><p class="small">'+d[2]+'</p></div><button data-skill="'+d[0]+'" '+(s.talentPoints<1?'disabled':'')+'>Spend 1 point</button></div>').join("")+'<div class="hint">Available talent points: '+s.talentPoints+'</div>'}
@@ -182,13 +182,13 @@ $("speed").onchange=()=>{};
   }).catch(()=>{count.textContent='Catalogue or item database failed to load. Refresh the page to retry.'});
   results.addEventListener('click',e=>{
     const button=e.target.closest('button[data-er-add]');if(!button)return;
-    if(!window.s){alert('Create or load a character before adding items.');return}
+    if(typeof s==='undefined'||!s){alert('Create or load a character before adding items.');return}
     const source=itemDatabase.items.find(x=>x.id===button.dataset.erAdd);if(!source)return;
     const item={...source,id:source.id+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6)};
-    window.s.items.push(item);
-    if(typeof window.log==='function')window.log('Added '+item.name+' to inventory.');
-    if(typeof window.render==='function')window.render();
-    if(typeof window.save==='function')window.save(true);
+    s.items.push(item);
+    log('Added '+item.name+' to inventory.');
+    render();
+    save(true);
     button.textContent='Added';button.disabled=true;
   });
   search.addEventListener('input',render);category.addEventListener('change',render);
