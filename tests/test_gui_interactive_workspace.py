@@ -53,3 +53,18 @@ def test_browser_workspace_seeds_major_endgame_catalogues():
     assert "weaponNames.map" in JS
     assert "pid===\"bags\"" in JS
     assert "window.AutoBattleBridge.addItem" in JS
+
+def test_every_remaining_game_page_has_a_domain_specific_form():
+    page_ids = (
+        "ranks", "fortress", "progression", "talents", "reputation",
+        "companions", "bags", "armory", "elden", "enhance", "gems",
+        "hud", "weaponarts", "effects", "pve", "pvp", "worldtiers",
+        "biomes", "events", "fortresses", "gathering", "fortressraids",
+        "fortressevents", "trials", "groups", "campaign", "bounties",
+        "achievements", "book", "crafting", "refining", "economy",
+        "friends", "arena", "battlegrounds", "ranked", "mounts", "pets",
+        "wardrobe", "lore", "settings", "ui", "keybinds", "saves",
+        "notifications", "help",
+    )
+    for page_id in page_ids:
+        assert f"{page_id}:pageConfig(" in JS
