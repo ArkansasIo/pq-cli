@@ -74,3 +74,11 @@ from .world_tiers import (
 )
 
 __all__ = [name for name in globals() if not name.startswith("_")]
+
+from .endgame_content import (
+    ActivityKind, BossEncounterDef, DUNGEON_AFFIX_CATALOG, DUNGEON_CATALOG,
+    ENDGAME_ACTIVITY_CATALOG, RAID_CATALOG, DungeonAffixDef, DungeonDef,
+    DungeonMode, DungeonRun, EndgameActivityDef, RaidDef, RaidWingDef,
+    dungeon_bosses, get_dungeon, get_raid, mythic_plus_affixes, raid_bosses,
+    validate_endgame_catalogs,
+)
