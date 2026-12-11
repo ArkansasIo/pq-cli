@@ -1,6 +1,6 @@
-# RPG/MMORPG Framework Roadmap and Menu Specification
+# Auto Battle RPG/MMORPG Framework Roadmap and Menu Specification
 
-This plan extends the existing `pqcli/rpg/` domain layer and the Progress Quest-style browser game. It is a staged implementation plan, not a claim that every listed system is already playable. The legacy CLI and its save format must remain intact while integration proceeds.
+This plan extends the existing `pqcli/rpg/` domain layer and the Auto Battle browser game. It is a staged implementation plan, not a claim that every listed system is already playable. The legacy CLI and its save format must remain intact while integration proceeds.
 
 ## 1. Player-facing menu tree
 
