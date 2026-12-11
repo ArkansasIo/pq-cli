@@ -74,3 +74,10 @@ def test_tower_fortress_and_world_tiers_enforce_sequential_unlocks():
     assert "Clear the previous floor" in JS
     assert "Complete the previous world-tier guardian trial" in JS
     assert "next.status=\"Available\"" in JS
+
+def test_spellbook_fortress_raids_and_events_have_seed_records():
+    assert "fortressraids:Array.from" in JS
+    assert "fortressevents:[" in JS
+    assert "spellbook:[" in JS
+    assert "ranks:[" in JS
+    assert "Adventurer,Arena,Guild,Profession" in JS
