@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "catalog_id": "creatures",
+  "source": {
+    "kind": "original",
+    "license": "Original ArkansasIo game data",
+    "attribution": "Auto Battle / ArkansasIo",
+    "notes": "Original game data; no paid sourcebook text or artwork."
+  },
+  "records": [
+    {
+      "id": "creature_gloamfang_stalker",
+      "name": "Gloamfang Stalker",
+      "family": "beast",
+      "rank": "elite",
+      "level": 18,
+      "habitats": [
+        "gloamwood"
+      ]
+    },
+    {
+      "id": "creature_ashen_votary",
+      "name": "Ashen Votary",
+      "family": "humanoid",
+      "rank": "champion",
+      "level": 42,
+      "habitats": [
+        "emberfall"
+      ]
+    },
+    {
+      "id": "creature_voidbound_colossus",
+      "name": "Voidbound Colossus",
+      "family": "construct",
+      "rank": "boss",
+      "level": 90,
+      "habitats": [
+        "obsidian_meridian"
+      ]
+    }
+  ]
+}
