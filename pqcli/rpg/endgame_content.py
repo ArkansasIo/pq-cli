@@ -170,6 +170,74 @@ DUNGEON_CATALOG: tuple[DungeonDef, ...] = (
 )
 
 
+# Additional original dungeons expand the catalogue to exactly ninety.
+# Each region contributes six distinct five-player instances. The generated
+# records are fully materialized at import time and expose ordinary immutable
+# DungeonDef/BossEncounterDef objects to the rest of the game.
+_EXPANSION_REGIONS = (
+    ("frostmere", "Frostmere Reach", "glacial", ("Rimewatch Keep", "Blueglass Vault", "Wintervein Hollow", "Frostbound Crypt", "Snowblind Bastion", "Aurora Sanctum")),
+    ("sunscar", "Sunscar Expanse", "desert", ("Suncleft Temple", "Mirage Cistern", "Dunegrave Tomb", "Scorpion Crown", "Glasswind Prison", "Oasis of Ash")),
+    ("redwaste", "The Redwaste", "badlands", ("Rustfang Quarry", "Bloodstone Hold", "Cindertrail Caverns", "Dustlord Sepulcher", "Ironroot Warren", "Red Banner Fortress")),
+    ("moonfen", "Moonfen Marches", "haunted wetlands", ("Wispwater Chapel", "Drowned Bellworks", "Mirewatch Refuge", "Moonlit Barrows", "Bogmother's Den", "Sable Reed Monastery")),
+    ("stormcoast", "Stormcoast", "tempest coast", ("Galehook Lighthouse", "Saltspire Garrison", "Thunderhead Vault", "Shipbreaker Warrens", "Tempest Reliquary", "Tidecaller Arena")),
+    ("deepdelve", "The Deepdelve", "underground realm", ("Obsidian Mine", "Echoing Geode", "Underking's Court", "Crystal Maw", "Buried Foundry", "The Blind Labyrinth")),
+    ("verdant", "Verdant Expanse", "ancient jungle", ("Vinecrown Ziggurat", "Emerald Canopy", "Basilisk Garden", "Serpent King's Nest", "Sunroot Temple", "The Roothollow")),
+    ("highrealm", "The Highrealm", "skyborne ruins", ("Cloudpiercer Tower", "Skyglass Basilica", "Zephyr Bastion", "Fallen Star Dock", "Windcarved Archive", "The Aerie Below")),
+    ("duskfall", "Duskfall Province", "gloaming frontier", ("Duskwatch Manor", "Gloamspire Prison", "Ravenfall Abbey", "Twilight Arsenal", "Black Lantern Vault", "The Last Procession")),
+    ("soulreach", "Soulreach", "spirit realm", ("Ancestor's Gate", "Whispering Ossuary", "Pale River Shrine", "Soulbinder's Court", "Lanternless Catacomb", "The Mourning Hall")),
+    ("dragonspine", "Dragonspine March", "draconic highlands", ("Wyrmrest Crag", "Scaleheart Cavern", "Ashwing Aerie", "Drakefall Citadel", "The Molten Roost", "Elderfang Crucible")),
+    ("starfall", "Starfall Frontier", "astral wilderness", ("Cometfall Observatory", "Astral Bastion", "Meteoric Vault", "The Shardway", "Starlit Reliquary", "Nova Engine")),
+    ("voidreach", "Voidreach", "outer void", ("Nullgate Citadel", "Unmaking Vault", "Blackstar Monastery", "The Fractured Choir", "Abyssglass Labyrinth", "Endless Meridian")),
+)
+
+_BOSS_ROLES = ("guardian", "controller", "champion")
+_BOSS_MECHANICS = (
+    (("interrupt the marked cast", "break the ward pylons"), ("spread the shadow brands", "move out of the collapsing ring"), ("bait the charge into pillars", "focus the exposed core")),
+    (("rotate the pressure valves", "avoid the sweeping hazard"), ("separate linked targets", "interrupt the shared channel"), ("stand in the matching rune", "destroy summoned anchors")),
+    (("clear the corruption pools", "protect the cleansing channel"), ("swap the marked tank target", "stop the add ritual"), ("cross the arena during safe windows", "break the final shield")),
+    (("dodge the line attack", "disable the side turrets"), ("share the pulse with assigned allies", "avoid the outer ring"), ("interrupt the enrage cast", "activate the safe platform")),
+    (("bait the cone away from the party", "destroy the healing totem"), ("solve the three-symbol sequence", "interrupt the echo"), ("rotate the elemental wards", "survive the arena shift")),
+    (("break the tether before it tightens", "move behind cover"), ("control the summoned pack", "interrupt the empowered enemy"), ("split into assigned groups", "disable the central focus")),
+)
+
+
+def _build_expansion_dungeons() -> tuple[DungeonDef, ...]:
+    """Build 78 additional authored site variants with unique boss dossiers."""
+    result: list[DungeonDef] = []
+    for region_index, (region_id, region_name, theme, sites) in enumerate(_EXPANSION_REGIONS):
+        for site_index, site_name in enumerate(sites):
+            ordinal = region_index * len(sites) + site_index
+            dungeon_id = f"{region_id}-{site_index + 1:02d}"
+            level_min = min(1 + ordinal * 9, 694)
+            level_max = min(720, level_min + 79)
+            boss_names = (
+                f"{site_name} Gate Sentinel",
+                f"Keeper of {site_name}",
+                f"{site_name} Heartwarden",
+            )
+            bosses = tuple(
+                _boss(
+                    dungeon_id, boss_name, _BOSS_ROLES[boss_index],
+                    *_BOSS_MECHANICS[ordinal % len(_BOSS_MECHANICS)][boss_index],
+                )
+                for boss_index, boss_name in enumerate(boss_names)
+            )
+            result.append(DungeonDef(
+                dungeon_id,
+                site_name,
+                f"{theme.title()} instance in {region_name}; {site_name.lower()} encounter complex",
+                level_min,
+                level_max,
+                5,
+                bosses,
+                unlock_tier=min(9, 1 + ordinal // 9),
+            ))
+    return tuple(result)
+
+
+DUNGEON_CATALOG = DUNGEON_CATALOG + _build_expansion_dungeons()
+
+
 RAID_CATALOG: tuple[RaidDef, ...] = (
     RaidDef("citadel-of-the-first-flame", "Citadel of the First Flame", "War fortress built around a living star", 180, 300, 10, 20, (
         RaidWingDef("outer-ward", "Outer Ward", (
@@ -274,7 +342,7 @@ def validate_endgame_catalogs() -> list[str]:
             if entry.level_min < 1 or entry.level_max > 720 or entry.level_min > entry.level_max:
                 errors.append(f"invalid level range: {entry.id}")
     for dungeon in DUNGEON_CATALOG:
-        if dungeon.party_size != 5 or not dungeon.bosses:
+        if dungeon.party_size != 5 or len(dungeon.bosses) != 3:
             errors.append(f"invalid dungeon structure: {dungeon.id}")
         if len({boss.id for boss in dungeon.bosses}) != len(dungeon.bosses):
             errors.append(f"duplicate boss id in dungeon: {dungeon.id}")
