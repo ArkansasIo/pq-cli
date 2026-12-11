@@ -7,7 +7,7 @@ matchmaking and persistence are handled by their respective services.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import StrEnum
+from .compat import StrEnum
 
 
 class ActivityKind(StrEnum):
