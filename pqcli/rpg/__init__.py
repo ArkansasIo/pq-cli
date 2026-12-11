@@ -90,3 +90,5 @@ from .professions import (
     ProfessionType, TemperedAffix, TemperingCategory, TemperingRecipe,
     TemperingState, profession_summary,
 )
+
+from .crafting_service import CraftingService, GearUpgradeRecord
