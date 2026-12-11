@@ -64,17 +64,17 @@ class ClassDef:
 
 CLASS_CATALOG: dict[str, ClassDef] = {
     "warrior": ClassDef("warrior", "Warrior", Archetype.BRUISER, ("strength", "constitution"), "rage", "A frontline weapon specialist who converts pressure into momentum.", ("vanguard", "berserker", "weapon_master")),
-    "guardian": ClassDef("guardian", "Guardian", Archetype.TANK, ("constitution", "willpower"), "A defensive anchor built around mitigation, shields and threat.", ("bulwark", "warden", "oathkeeper")),
-    "rogue": ClassDef("rogue", "Rogue", Archetype.ASSASSIN, ("dexterity", "luck"), "A mobile striker who exploits openings, poisons and precision.", ("assassin", "trickster", "shadow_dancer")),
-    "ranger": ClassDef("ranger", "Ranger", Archetype.RANGER, ("dexterity", "wisdom"), "A ranged hunter with traps, marks and wilderness techniques.", ("marksman", "beast_master", "stalker")),
-    "mage": ClassDef("mage", "Mage", Archetype.SPELLCASTER, ("intelligence", "spirit"), "A flexible caster specializing in elemental and arcane control.", ("elementalist", "chronomancer", "spellblade")),
-    "cleric": ClassDef("cleric", "Cleric", Archetype.HEALER, ("wisdom", "spirit"), "A restorative channeler with protective rites and radiant damage.", ("oracle", "templar", "lifebinder")),
-    "warlock": ClassDef("warlock", "Warlock", Archetype.SUMMONER, ("intelligence", "willpower"), "A risk-reward caster who commands curses, echoes and summoned allies.", ("hexbinder", "soul_eater", "voidcaller")),
-    "bard": ClassDef("bard", "Bard", Archetype.SUPPORT, ("charisma", "dexterity"), "A tactical performer who empowers allies and disrupts foes.", ("battle_minstrel", "trick_chanter", "lorekeeper")),
-    "monk": ClassDef("monk", "Monk", Archetype.HYBRID, ("dexterity", "wisdom"), "A disciplined close-range combatant using flow and focus.", ("striker", "mystic", "iron_body")),
-    "druid": ClassDef("druid", "Druid", Archetype.HYBRID, ("wisdom", "vitality"), "A nature adept with shapeshifting, healing and elemental control.", ("shapeshifter", "stormcaller", "grove_keeper")),
-    "necromancer": ClassDef("necromancer", "Necromancer", Archetype.SUMMONER, ("intelligence", "spirit"), "A summoner who commands spirits, bone magic and decay.", ("bone_savant", "grave_lord", "blood_ritualist")),
-    "engineer": ClassDef("engineer", "Artificer", Archetype.SUPPORT, ("intelligence", "dexterity"), "A tactical inventor using devices, turrets and battlefield tools.", ("artillerist", "field_medic", "machinist")),
+    "guardian": ClassDef("guardian", "Guardian", Archetype.TANK, ("constitution", "willpower"), "resolve", "A defensive anchor built around mitigation, shields and threat.", ("bulwark", "warden", "oathkeeper")),
+    "rogue": ClassDef("rogue", "Rogue", Archetype.ASSASSIN, ("dexterity", "luck"), "energy", "A mobile striker who exploits openings, poisons and precision.", ("assassin", "trickster", "shadow_dancer")),
+    "ranger": ClassDef("ranger", "Ranger", Archetype.RANGER, ("dexterity", "wisdom"), "focus", "A ranged hunter with traps, marks and wilderness techniques.", ("marksman", "beast_master", "stalker")),
+    "mage": ClassDef("mage", "Mage", Archetype.SPELLCASTER, ("intelligence", "spirit"), "mana", "A flexible caster specializing in elemental and arcane control.", ("elementalist", "chronomancer", "spellblade")),
+    "cleric": ClassDef("cleric", "Cleric", Archetype.HEALER, ("wisdom", "spirit"), "faith", "A restorative channeler with protective rites and radiant damage.", ("oracle", "templar", "lifebinder")),
+    "warlock": ClassDef("warlock", "Warlock", Archetype.SUMMONER, ("intelligence", "willpower"), "soul", "A risk-reward caster who commands curses, echoes and summoned allies.", ("hexbinder", "soul_eater", "voidcaller")),
+    "bard": ClassDef("bard", "Bard", Archetype.SUPPORT, ("charisma", "dexterity"), "inspiration", "A tactical performer who empowers allies and disrupts foes.", ("battle_minstrel", "trick_chanter", "lorekeeper")),
+    "monk": ClassDef("monk", "Monk", Archetype.HYBRID, ("dexterity", "wisdom"), "chi", "A disciplined close-range combatant using flow and focus.", ("striker", "mystic", "iron_body")),
+    "druid": ClassDef("druid", "Druid", Archetype.HYBRID, ("wisdom", "vitality"), "nature", "A nature adept with shapeshifting, healing and elemental control.", ("shapeshifter", "stormcaller", "grove_keeper")),
+    "necromancer": ClassDef("necromancer", "Necromancer", Archetype.SUMMONER, ("intelligence", "spirit"), "essence", "A summoner who commands spirits, bone magic and decay.", ("bone_savant", "grave_lord", "blood_ritualist")),
+    "engineer": ClassDef("engineer", "Artificer", Archetype.SUPPORT, ("intelligence", "dexterity"), "gadget_charge", "A tactical inventor using devices, turrets and battlefield tools.", ("artillerist", "field_medic", "machinist")),
 }
 
 
