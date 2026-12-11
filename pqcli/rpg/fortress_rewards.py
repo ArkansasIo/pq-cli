@@ -36,18 +36,20 @@ class RewardLedger:
     def claim_first_clear(self, floor: int, cleared_floors: set[int]) -> tuple[FortressReward, ...]:
         if floor not in cleared_floors:
             raise ValueError("floor must be cleared before rewards can be claimed")
+        table = rewards_for_floor(floor)
         if floor in self.claimed_first_clears:
             return ()
         self.claimed_first_clears.add(floor)
-        return rewards_for_floor(floor).first_clear
+        return table.first_clear
 
     def claim_repeat(self, floor: int, cleared_floors: set[int], daily_limit: int = 3) -> tuple[FortressReward, ...]:
         if floor not in cleared_floors:
             raise ValueError("floor must be cleared before rewards can be claimed")
+        table = rewards_for_floor(floor)
         if daily_limit < 0:
             raise ValueError("daily limit cannot be negative")
         count = self.repeat_claim_counts.get(floor, 0)
         if count >= daily_limit:
             return ()
         self.repeat_claim_counts[floor] = count + 1
-        return rewards_for_floor(floor).repeat_clear
+        return table.repeat_clear
