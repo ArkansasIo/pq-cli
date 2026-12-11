@@ -37,6 +37,17 @@ class CraftingService:
         self.crafting_book = crafting_book or CraftingBook()
         self.gear: dict[str, GearUpgradeRecord] = {}
 
+    def register_item(self, item_id: str, base_affixes: dict[str, float]) -> GearUpgradeRecord:
+        if not item_id:
+            raise ValueError("item_id cannot be empty")
+        if item_id in self.gear:
+            raise ValueError("Item already has an upgrade record")
+        record = GearUpgradeRecord(
+            masterworking=MasterworkState(base_affixes=dict(base_affixes))
+        )
+        self.gear[item_id] = record
+        return record
+
     def craft(self, recipe_id: str) -> tuple[str, int]:
         recipe = self.crafting_book.recipes.get(recipe_id)
         if recipe is None:
@@ -79,15 +90,23 @@ class CraftingService:
             raise ValueError("Required profession is not learned")
         record = self.gear.setdefault(item_id, GearUpgradeRecord())
         material_snapshot = [(stack.item_id, stack.quantity) for stack in self.inventory.stacks]
+        state = TemperingState(
+            max_slots=record.tempering.max_slots,
+            max_attempts=record.tempering.max_attempts,
+            attempts_used=record.tempering.attempts_used,
+            affixes=list(record.tempering.affixes),
+            locked=record.tempering.locked,
+        )
         try:
-            available = {stack.item_id: self.inventory.count(stack.item_id) for stack in self.inventory.stacks}
-            affix = record.tempering.temper(
+            available = {material: self.inventory.count(material) for material in recipe.material_cost}
+            affix = state.temper(
                 recipe, slot=slot, profession_skill=progress.skill,
                 materials=available, roll=roll,
             )
             for material, required in recipe.material_cost.items():
                 if not self.inventory.remove(material, required):
                     raise ValueError("Tempering material transaction failed")
+            record.tempering = state
             return affix
         except Exception:
             from .items import InventoryStack
