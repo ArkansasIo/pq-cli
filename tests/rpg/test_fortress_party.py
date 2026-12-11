@@ -2,7 +2,8 @@ import pytest
 from pqcli.rpg.fortress_party import FortressGroup, PartyRole, RAID_ENCOUNTERS, validate_raid_group
 
 def ready_group(size=4):
-    group = FortressGroup("leader", capacity=8)\n    group.members["leader"] = PartyRole.TANK
+    group = FortressGroup("leader", capacity=8)
+    group.members["leader"] = PartyRole.TANK
     for index in range(1, size):
         player = f"player-{index}"
         group.invite("leader", player)
