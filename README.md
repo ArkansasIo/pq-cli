@@ -14,6 +14,16 @@ Relive the great adventure… this time in the terminal realm!
 - Online version:       http://progressquest.com/play/
 - Original version:     https://bitbucket.org/grumdrig/pq
 
+## Elden Ring-inspired equipment catalogue
+
+The browser edition includes a searchable equipment reference under **Inventory & Gear → Elden Ring catalogue**. Create or load a character, open the catalogue, then add entries to the inventory. Weapons, four-piece armor-set collections, talismans, and spell collectibles can be equipped in supported slots; armor contributes defense and weapons contribute attack power. Consumables, key items, and crafting materials are currently collectible reference entries.
+
+The data is stored in:
+- [Reference name catalogue](docs/elden-ring-catalog.json)
+- [Playable item database](docs/elden-ring-items.json)
+
+The playable database currently contains 447 game-balanced records: 71 weapons, 208 individual armor pieces (four per listed set), 43 talismans, 44 spells/incantations, 41 consumables/key items, and 40 crafting materials. Item levels, rarity, attack power, and defense are PQ-CLI balance values, not official Elden Ring statistics. This is a fan-made, non-exhaustive reference and is not affiliated with or endorsed by the Elden Ring rights holders.
+
 ## Features
 
 - Faithful port of the game logic
