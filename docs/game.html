@@ -71,8 +71,8 @@ const BUILD={name:"PQ-CLI Browser RPG/MMORPG",id:"PQWEB-2026.10.28-01",version:"
 const defaults={name:"Adventurer",race:"Human",klass:"Fighter",subclass:"Vanguard",level:1,xp:0,hp:32,gold:0,kills:0,zone:0,items:[],equipped:null,equipmentSlots:{},materials:{iron:0,herb:0,crystal:0},talentPoints:0,skills:{strike:0,guard:0,fortune:0},stats:{strength:10,dexterity:10,constitution:10,intelligence:10,wisdom:10,vitality:10,spirit:10,luck:10,willpower:10,charisma:10},completed:[],questClaims:[],story:{chapter:0,objectives:[],choices:[]},settings:{speed:3000,priority:"balanced"}};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function log(msg){let e=document.createElement("div");e.className="entry";e.textContent=new Date().toLocaleTimeString()+" — "+msg;$("log").prepend(e);while($("log").children.length>80)$("log").lastChild.remove()}
-function bonus(type){let ids=Object.values(s.equipmentSlots||{});if(!ids.length&&s.equipped)ids=[s.equipped];return s.items.filter(it=>ids.includes(it.id)).reduce((n,it)=>n+(type==="power"?it.power:type==="hp"?Math.floor(it.power/2):0),0)}
-function combatStats(){let b={attack:bonus("power"),maxHp:bonus("hp")};if(s.race==="Dwarf")b.maxHp=(b.maxHp||0)+8;if(s.klass==="Fighter")b.attack=(b.attack||0)+3;b.attack=(b.attack||0)+s.skills.strike*2+(s.subclass==="Berserker"?3:0);b.armor=(b.armor||0)+s.skills.guard;return window.PQMMO?PQMMO.derive(s.stats,b):{maxHp:24+s.level*7+s.stats.constitution*2,attack:3+s.level*2+s.stats.strength,spellPower:s.stats.intelligence*2+s.stats.wisdom,armor:s.stats.constitution*2+s.stats.vitality,magicResist:s.stats.wisdom+s.stats.spirit,critChance:.02+s.stats.dexterity/500,dodgeChance:.01+s.stats.dexterity/400,maxMp:s.stats.spirit*5+s.stats.intelligence*10,haste:0,lifeSteal:0,blockChance:0}}
+function bonus(type){let ids=Object.values(s.equipmentSlots||{});if(!ids.length&&s.equipped)ids=[s.equipped];return s.items.filter(it=>ids.includes(it.id)).reduce((n,it)=>n+(type==="power"?(it.power||0):type==="hp"?Math.floor((it.power||0)/2):type==="armor"?(it.defense||0):0),0)}
+function combatStats(){let b={attack:bonus("power"),maxHp:bonus("hp"),armor:bonus("armor")};if(s.race==="Dwarf")b.maxHp=(b.maxHp||0)+8;if(s.klass==="Fighter")b.attack=(b.attack||0)+3;b.attack=(b.attack||0)+s.skills.strike*2+(s.subclass==="Berserker"?3:0);b.armor=(b.armor||0)+s.skills.guard;return window.PQMMO?PQMMO.derive(s.stats,b):{maxHp:24+s.level*7+s.stats.constitution*2,attack:3+s.level*2+s.stats.strength,spellPower:s.stats.intelligence*2+s.stats.wisdom,armor:s.stats.constitution*2+s.stats.vitality,magicResist:s.stats.wisdom+s.stats.spirit,critChance:.02+s.stats.dexterity/500,dodgeChance:.01+s.stats.dexterity/400,maxMp:s.stats.spirit*5+s.stats.intelligence*10,haste:0,lifeSteal:0,blockChance:0}}
 function maxHp(){return combatStats().maxHp+s.level*2}
 function needXp(){return Math.floor(80*Math.pow(s.level,1.55))}
 function attackPower(){return combatStats().attack+s.level*2}
@@ -84,7 +84,7 @@ $("hp").textContent=Math.max(0,Math.floor(s.hp))+" / "+maxHp();$("hpbar").style.
 renderAttributes();renderInventory();renderEquipment();renderSkills();renderWorld();renderQuests();renderCrafting();renderActivities();renderStorySocial();renderAccountHelp();
 }
 function renderAttributes(){let a=s.stats;let labels=window.PQMMO?PQMMO.ATTRIBUTE_LABELS:{strength:"Strength",dexterity:"Dexterity",constitution:"Constitution",intelligence:"Intelligence",wisdom:"Wisdom",vitality:"Vitality",spirit:"Spirit",luck:"Luck",willpower:"Willpower",charisma:"Charisma"};let arr=Object.keys(labels).map(k=>[labels[k],a[k]||10]);$("attributes").innerHTML=arr.map(x=>'<div class="metric">'+x[0]+'<strong>'+x[1]+'</strong></div>').join("");let d=combatStats();$("derived").innerHTML=[["Attack",attackPower()],["Spell power",d.spellPower],["Maximum HP",maxHp()],["Maximum MP",d.maxMp],["Armor",d.armor],["Magic resistance",d.magicResist],["Critical chance",(d.critChance*100).toFixed(1)+"%"],["Dodge chance",(d.dodgeChance*100).toFixed(1)+"%"],["Block chance",(d.blockChance*100).toFixed(1)+"%"],["Haste",d.haste],["Movement speed",d.moveSpeed||1],["Life steal",(d.lifeSteal*100).toFixed(1)+"%"],["Talent points",s.talentPoints]].map(x=>'<div class="item"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join("");let options=({Fighter:["Vanguard","Berserker","Sentinel"],Wizard:["Arcanist","Elementalist","Sage"],Rogue:["Assassin","Shadow","Trickster"],Cleric:["Templar","Oracle","Warden"],Ranger:["Beastmaster","Pathfinder","Sharpshooter"]})[s.klass]||["Vanguard"];if(!$("subclass").options.length||![...$("subclass").options].some(o=>o.value===s.subclass))$("subclass").innerHTML=options.map(x=>'<option>'+x+'</option>').join("");$("subclass").value=s.subclass}
-function itemName(it){return it.name+" (Power "+it.power+")"}
+function itemName(it){return it.name+" · "+(it.rarity||"Common")+" · iLvl "+(it.itemLevel||1)+" · Power "+(it.power||0)}
 function renderInventory(){let out=[];s.items.forEach(it=>out.push('<div class="item"><div><strong>'+itemName(it)+'</strong><p class="small">'+(it.type||"Equipment")+(it.id===s.equipped?" · Equipped":"")+'</p></div><div class="row"><button data-equip="'+it.id+'">Equip</button><button data-sell="'+it.id+'">Sell</button></div></div>'));Object.entries(s.materials).forEach(([k,v])=>out.push('<div class="item"><span>'+k[0].toUpperCase()+k.slice(1)+' material</span><strong>'+v+'</strong></div>'));$("inventory").innerHTML=out.join("")||'<p class="small">Inventory is empty. Defeat monsters to find loot.</p>'}
 function renderEquipment(){
 if(!s.equipmentSlots)s.equipmentSlots={};
@@ -161,24 +161,36 @@ $("speed").onchange=()=>{};
   group.innerHTML='<summary>12. Equipment Reference</summary><div class="nav"><button data-page="elden-catalog">Elden Ring catalogue</button></div>';
   nav.append(group);
   const dataUrl=new URL('elden-ring-catalog.json',document.currentScript.src||location.href);
-  let catalog={categories:{}};
+  let catalog={categories:{}},itemDatabase={items:[],count:0};
+  const escapeHtml=value=>String(value??"").replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\\\"":"&quot;"}[c]));
   const search=document.getElementById('erSearch'), category=document.getElementById('erCategory');
   const results=document.getElementById('erResults'), count=document.getElementById('erCount');
   function render(){
     const q=search.value.trim().toLowerCase(), selected=category.value;
-    const rows=[];
-    Object.entries(catalog.categories||{}).forEach(([kind,names])=>{
-      if(selected!=='all'&&selected!==kind)return;
-      names.forEach(name=>{if(!q||name.toLowerCase().includes(q))rows.push({kind,name})});
-    });
-    count.textContent=rows.length+' entries';
-    results.innerHTML=rows.map(x=>'<article class="item"><div><strong>'+x.name.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</strong><p class="small">'+x.kind+'</p></div><span class="badge">Reference</span></article>').join('')||'<p class="small">No matching entries.</p>';
+    const rows=(itemDatabase.items||[]).filter(x=>(selected==='all'||x.category===selected)&&(!q||x.name.toLowerCase().includes(q)));
+    count.textContent=rows.length+' playable item records · '+(itemDatabase.count||rows.length)+' total';
+    results.innerHTML=rows.map(x=>'<article class="item"><div><strong>'+escapeHtml(x.name)+'</strong><p class="small">'+escapeHtml(x.category)+' · '+escapeHtml(x.rarity)+' · iLvl '+x.itemLevel+' · '+(x.slot==='material'?'Material':x.slot==='consumable'?'Consumable':('Slot: '+x.slot))+'</p><p class="small">'+escapeHtml(x.description)+'</p></div><button data-er-add="'+escapeHtml(x.id)+'">Add to inventory</button></article>').join('')||'<p class="small">No matching entries.</p>';
   }
-  fetch(dataUrl).then(r=>{if(!r.ok)throw Error('Catalogue could not be loaded');return r.json()}).then(d=>{
-    catalog=d;
+  const itemsUrl=new URL('elden-ring-items.json',document.currentScript.src||location.href);
+  Promise.all([
+    fetch(dataUrl).then(r=>{if(!r.ok)throw Error('Catalogue could not be loaded');return r.json()}),
+    fetch(itemsUrl).then(r=>{if(!r.ok)throw Error('Item database could not be loaded');return r.json()})
+  ]).then(([d,db])=>{
+    catalog=d;itemDatabase=db;
     Object.keys(d.categories||{}).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;category.append(o)});
     render();
-  }).catch(()=>{count.textContent='Catalogue data failed to load. Refresh the page to retry.'});
+  }).catch(()=>{count.textContent='Catalogue or item database failed to load. Refresh the page to retry.'});
+  results.addEventListener('click',e=>{
+    const button=e.target.closest('button[data-er-add]');if(!button)return;
+    if(!window.s){alert('Create or load a character before adding items.');return}
+    const source=itemDatabase.items.find(x=>x.id===button.dataset.erAdd);if(!source)return;
+    const item={...source,id:source.id+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6)};
+    window.s.items.push(item);
+    if(typeof window.log==='function')window.log('Added '+item.name+' to inventory.');
+    if(typeof window.render==='function')window.render();
+    if(typeof window.save==='function')window.save(true);
+    button.textContent='Added';button.disabled=true;
+  });
   search.addEventListener('input',render);category.addEventListener('change',render);
   nav.addEventListener('click',e=>{
     const b=e.target.closest('button[data-page="elden-catalog"]');if(!b)return;
