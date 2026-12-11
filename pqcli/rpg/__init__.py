@@ -62,5 +62,10 @@ from .weapon_system import (
     weapon_classes_for_class, validate_weapon_catalog,
 )
 from .world import Biome, World, Zone
+from .world_tiers import (
+    WORLD_TIERS, TOWER_FLOORS, TowerFloorDef, TowerProgress, WorldTierDef,
+    WorldTierProgress, get_tower_floor, get_world_tier,
+    validate_world_tower_catalogs,
+)
 
 __all__ = [name for name in globals() if not name.startswith("_")]
