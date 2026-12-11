@@ -14,6 +14,10 @@ Relive the great adventure… this time in the terminal realm!
 - Online version:       http://progressquest.com/play/
 - Original version:     https://bitbucket.org/grumdrig/pq
 
+## Browser GUI workspace
+
+The browser edition includes a modular GUI workspace with 11 navigation modules, 52 subpages and 156 generated panel/subpanel entry points. It exposes `window.PQGUI` for module registration, navigation, panel control, events and local preference state. See the [GUI API guide](docs/gui-api.md). These interfaces are local browser UI; online multiplayer, guild, chat, matchmaking and cloud-save services still require a backend.
+
 ## Elden Ring-inspired equipment catalogue
 
 The browser edition includes a searchable equipment reference under **Inventory & Gear → Elden Ring catalogue**. Create or load a character, open the catalogue, then add entries to the inventory. Weapons, four-piece armor-set collections, talismans, and spell collectibles can be equipped in supported slots; armor contributes defense and weapons contribute attack power. Consumables, key items, and crafting materials are currently collectible reference entries.
