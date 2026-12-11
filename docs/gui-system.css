@@ -234,3 +234,8 @@ main{max-width:1500px;padding:10px 16px}
  #game .layout>.menu{position:relative;top:auto;max-height:34vh;overflow:auto}
  #game .shellfoot{justify-content:flex-start}
 }
+
+/* Keep the character paper doll and quick-status header at the top of the workspace. */
+.gui-detail-grid>.ab-character-top,.gui-detail-grid>.ab-top-detail{grid-column:1/-1;width:100%;min-width:0}
+.gui-detail-grid>.ab-character-top{order:-2;margin:0 0 2px}
+.gui-detail-grid>.ab-top-detail{order:-1}
