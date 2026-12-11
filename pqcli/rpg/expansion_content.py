@@ -8,9 +8,7 @@ original dark-fantasy/MMORPG homages, not copied game assets.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import StrEnum
-
-
+from .compat import StrEnum
 class ContentRarity(StrEnum):
     COMMON = "common"
     UNCOMMON = "uncommon"
