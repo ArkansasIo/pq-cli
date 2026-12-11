@@ -1,16 +1,17 @@
 """Static coverage checks for every Auto Battle side-menu page."""
-from pathlib import Path
 import re
+from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
 GUI = (ROOT / "docs" / "gui-system.js").read_text(encoding="utf-8")
 CONTENT = (ROOT / "docs" / "gui-content.js").read_text(encoding="utf-8")
 HTML = (ROOT / "docs" / "game.html").read_text(encoding="utf-8")
+KEY_PATTERN = r"^([a-zA-Z0-9_]+):\\["
 
 
 def test_every_side_menu_page_has_a_system_dossier():
-    specs = re.search(r"const specs=\[(.*?)\];", GUI, re.S)
+    specs = re.search(r"const specs=\\[(.*?)\\];", GUI, re.S)
     assert specs is not None
     modules = re.findall(r'"([^"]+)","([^"]+)","([^"]+)"', specs.group(1))
     page_ids = {
@@ -21,14 +22,19 @@ def test_every_side_menu_page_has_a_system_dossier():
 
     data_start = CONTENT.index("const D={")
     data_end = CONTENT.index("D.spellbook=")
-    data_keys = set(re.findall(r"^([a-zA-Z0-9_]+):\[", CONTENT[data_start:data_end], re.M))
+    data_keys = set(
+        re.findall(KEY_PATTERN, CONTENT[data_start:data_end], re.M)
+    )
     data_keys.update(
-        re.findall(r"^D\.([a-zA-Z0-9_]+)=\[", CONTENT, re.M)
+        re.findall(r"^D\\.([a-zA-Z0-9_]+)=\\[", CONTENT, re.M)
     )
     data_keys.add("spellbook")
+
     guide_start = CONTENT.index("const G={")
     guide_end = CONTENT.index("const EXTRA={")
-    guide_keys = set(re.findall(r"^([a-zA-Z0-9_]+):\[", CONTENT[guide_start:guide_end], re.M))
+    guide_keys = set(
+        re.findall(KEY_PATTERN, CONTENT[guide_start:guide_end], re.M)
+    )
 
     assert len(modules) == 12
     assert len(page_ids) == 70
