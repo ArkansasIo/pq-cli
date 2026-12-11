@@ -40,6 +40,16 @@ class WeaponLoadout:
     equipped_techniques: list[str] = field(default_factory=list)
     max_equipped: int = 4
 
+    def __post_init__(self) -> None:
+        if not self.weapon_class.strip():
+            raise ValueError("weapon class is required")
+        if not 1 <= self.mastery <= 100:
+            raise ValueError("mastery must be between 1 and 100")
+        if not 0 <= self.stamina <= 100:
+            raise ValueError("stamina must be between 0 and 100")
+        if self.max_equipped < 1:
+            raise ValueError("loadout capacity must be positive")
+
     def equip(self, technique_id: str) -> None:
         technique = TECHNIQUE_BY_ID.get(technique_id)
         if technique is None:
