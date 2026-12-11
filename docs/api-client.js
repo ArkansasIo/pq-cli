@@ -2,7 +2,7 @@
 (function (root) {
   "use strict";
   const TOKEN_KEY = "autobattle.session.token";
-  let baseUrl = "";
+  let baseUrl = String(root.AUTOBATTLE_API_BASE || (root.document && root.document.querySelector('meta[name="autobattle-api-base"]')?.content) || "").trim();
   function token() { try { return root.sessionStorage.getItem(TOKEN_KEY) || ""; } catch (_) { return ""; } }
   function saveToken(value) { try { if (value) root.sessionStorage.setItem(TOKEN_KEY, value); else root.sessionStorage.removeItem(TOKEN_KEY); } catch (_) {} }
   async function request(path, options) {
