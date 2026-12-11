@@ -18,6 +18,7 @@ TECHNIQUE_CATALOG = (
     WeaponTechnique("longsword_guard_break", "Guard Break", "longsword", 15, 20, 4, 1.8, "A heavy strike that pressures guarding foes."),
     WeaponTechnique("longsword_oath_counter", "Oath Counter", "longsword", 35, 18, 5, 2.1, "A counterattack after a successful guard."),
     WeaponTechnique("longsword_sunbreak", "Sunbreak", "longsword", 60, 25, 5, 2.35, "A sweeping finisher that rewards precise timing."),
+    WeaponTechnique("longsword_finale", "Dawn Finale", "longsword", 80, 35, 7, 3.0, "A mastery capstone strike."),
     WeaponTechnique("rapier_threading_thrust", "Threading Thrust", "rapier", 1, 10, 1, 1.2, "A quick precision thrust."),
     WeaponTechnique("rapier_silver_riposte", "Silver Riposte", "rapier", 20, 16, 3, 1.75, "A precise response to an enemy opening."),
     WeaponTechnique("katana_moon_draw", "Moon Draw", "katana", 1, 14, 2, 1.5, "A fast draw-cut."),
