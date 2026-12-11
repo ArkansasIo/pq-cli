@@ -34,3 +34,12 @@ def test_loadout_limit_and_stamina_recovery():
 def test_weapon_technique_catalog_filters_mastery():
     assert len(techniques_for_weapon("longsword", 1)) == 1
     assert len(techniques_for_weapon("longsword", 50)) == 3
+
+
+def test_weapon_loadout_rejects_invalid_initial_state():
+    with pytest.raises(ValueError, match="mastery"):
+        WeaponLoadout("longsword", mastery=0)
+    with pytest.raises(ValueError, match="stamina"):
+        WeaponLoadout("longsword", stamina=101)
+    with pytest.raises(ValueError, match="capacity"):
+        WeaponLoadout("longsword", max_equipped=0)
