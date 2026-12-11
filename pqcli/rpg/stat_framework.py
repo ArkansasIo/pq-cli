@@ -387,7 +387,7 @@ class ResourceBars:
     def set_max(self, resource: ResourceId | str, maximum: float) -> None:
         key = str(getattr(resource, "value", resource))
         self.maxima[key] = max(0.0, maximum)
-        self.current[key] = min(self.current.get(key, maximum), maximum)
+        self.current[key] = min(self.current.get(key, 0.0), maximum)
 
     def spend(self, resource: ResourceId | str, amount: float) -> bool:
         key = str(getattr(resource, "value", resource))
