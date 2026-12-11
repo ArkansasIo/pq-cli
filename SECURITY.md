@@ -1,4 +1,4 @@
-# Security notes
+# Auto Battle Security Notes
 
 ## Save files and trust boundaries
 
@@ -12,4 +12,4 @@ Before manually modifying a save, stop pqcli and back up both `save.dat` and `sa
 
 ## Reporting an issue
 
-When reporting a crash, include the pqcli version, Python version, operating system, exact command, and a redacted traceback. Never attach a native pickle save unless you understand and accept its security implications.
+When reporting a crash, include the Auto Battle / pqcli version, Python version, operating system, exact command, and a redacted traceback. Never attach a native pickle save unless you understand and accept its security implications.
