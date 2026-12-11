@@ -18,7 +18,7 @@ The GUI workspace currently defines 12 modules, 61 subpages and 180+ generated p
 - Collections & Codex: mounts, pets, wardrobe and lore.
 - System & Interface: settings, HUD editor, keybinds, saves, notifications and diagnostics.
 
-The workspace uses the existing game's navigation shell and does not replace its original character, inventory, equipment, crafting or catalogue pages.
+Each of the 61 subpages now has a system dossier with purpose, rules and mechanics, data dictionary, compatibility boundary and player workflow. Four contextual detail panels (overview, rules, data and management/QA) provide persistent local checklists and implementation notes. The workspace uses the existing game's navigation shell and does not replace its original character, inventory, equipment, crafting or catalogue pages.
 
 ## API
 
@@ -62,6 +62,14 @@ const current = PQGUI.getState();
 ## Files
 
 - `docs/gui-system.js`: module registry, navigation, panel drawer, event bus and local preference persistence.
+- `docs/gui-content.js`: expanded system dossiers, contextual detail panels, local QA checklists and notes.
+
+Additional API:
+
+```js
+const dossier = PQGUI.getSystemDossier("attributes");
+const notes = PQGUI.get("expanded:attributes:overview");
+```
 - `docs/gui-system.css`: responsive workspace, panel, subpanel and drawer styling.
 - `docs/game.html`: host page and integration with the existing game.
 
