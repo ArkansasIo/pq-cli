@@ -62,7 +62,9 @@ const current = PQGUI.getState();
 ## Files
 
 - `docs/gui-system.js`: module registry, navigation, panel drawer, event bus and local preference persistence.
-- `docs/gui-content.js`: expanded system dossiers, rules, data dictionaries and integration boundaries.\n- `docs/gui-interactive.js`: left-side navigation search, four-tab workbench, record forms, local history and `window.AutoBattleUI`.\n- `window.AutoBattleBridge`: adapter for the live browser character, attributes, inventory and equipment.
+- `docs/gui-content.js`: expanded system dossiers, rules, data dictionaries and integration boundaries.
+- `docs/gui-interactive.js`: left-side navigation search, four-tab workbench, record forms, local history and `window.AutoBattleUI`.
+- `window.AutoBattleBridge`: adapter for the live browser character, attributes, inventory and equipment.
 
 Additional API:
 
@@ -75,4 +77,4 @@ const notes = PQGUI.get("expanded:attributes:overview");
 
 ## Runtime boundaries
 
-This is a static GitHub Pages browser build. GUI workbench data is stored in browser local storage. The active character, attributes, inventory and equipment are bridged to the browser game's local save. Party invitations, cross-player chat, guild synchronization, matchmaking, multiplayer combat, trading and cloud saves still require authenticated backend services. A local activity status is not a server-confirmed encounter result. Those require authenticated backend services. Panels whose domain systems are not yet connected are intentionally presented as UI scaffolds rather than pretending those services are live.
+This is a static GitHub Pages browser build. GUI workbench data is stored in browser local storage. The active character, attributes, inventory and equipment are bridged to the browser game's local save. Party invitations, cross-player chat, guild synchronization, matchmaking, multiplayer combat, trading and cloud saves still require authenticated backend services. A local activity status is not a server-confirmed encounter result. Panels whose domain systems are not yet connected are intentionally presented as UI scaffolds rather than pretending those services are live.
