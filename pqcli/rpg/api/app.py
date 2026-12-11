@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from dataclasses import asdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
@@ -199,13 +200,36 @@ class ApiApp:
 
 def make_handler(app: ApiApp) -> type[BaseHTTPRequestHandler]:
     class Handler(BaseHTTPRequestHandler):
+        def _cors(self) -> None:
+            allowed = {
+                value.strip()
+                for value in os.getenv(
+                    "AUTOBATTLE_CORS_ORIGINS",
+                    "https://arkansasio.github.io,http://localhost:8000,http://127.0.0.1:8000",
+                ).split(",")
+                if value.strip()
+            }
+            origin = self.headers.get("Origin", "")
+            if origin in allowed:
+                self.send_header("Access-Control-Allow-Origin", origin)
+                self.send_header("Vary", "Origin")
+                self.send_header("Access-Control-Allow-Headers", "Authorization, Content-Type")
+                self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+
         def _send(self, payload: dict, status: int = 200) -> None:
             body = json.dumps(payload).encode()
             self.send_response(status)
+            self._cors()
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
+
+        def do_OPTIONS(self) -> None:
+            self.send_response(204)
+            self._cors()
+            self.send_header("Content-Length", "0")
+            self.end_headers()
 
         def _read_body(self) -> dict:
             length = int(self.headers.get("Content-Length", 0))
