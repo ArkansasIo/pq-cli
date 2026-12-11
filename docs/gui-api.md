@@ -4,7 +4,7 @@ The browser edition exposes a modular navigation and panel API at `window.PQGUI`
 
 ## Included interface structure
 
-The GUI workspace currently defines 12 modules, 61 subpages and 180+ generated panel/subpanel entry points:
+The GUI workspace currently defines 12 modules, 70 subpages and 280+ generated interactive panel views:
 
 - Character: profile, attributes, talents, skills, reputation and companions.
 - Inventory & Gear: bags, equipment, armory, Elden Ring item library, enhancement and runes.
@@ -18,7 +18,7 @@ The GUI workspace currently defines 12 modules, 61 subpages and 180+ generated p
 - Collections & Codex: mounts, pets, wardrobe and lore.
 - System & Interface: settings, HUD editor, keybinds, saves, notifications and diagnostics.
 
-Each of the 61 subpages now has a system dossier with purpose, rules and mechanics, data dictionary, compatibility boundary and player workflow. Four contextual detail panels (overview, rules, data and management/QA) provide persistent local checklists and implementation notes. The workspace uses the existing game's navigation shell and does not replace its original character, inventory, equipment, crafting or catalogue pages.
+Each of the 70 subpages now has a system dossier with purpose, rules and mechanics, data dictionary, compatibility boundary and player workflow. Every page has four interactive workbench tabs: Overview, Management, Records & Collection, and Activity & History. The left navigation is searchable and collapsible; the selected page opens in the right work area. Create, inspect, update status, equip/activate and delete actions are available where the page's record type supports them. Character profile, attributes, inventory and equipped gear synchronize with the browser game's active character.
 
 ## API
 
@@ -26,7 +26,7 @@ Each of the 61 subpages now has a system dossier with purpose, rules and mechani
 // Navigate to a module and one of its pages.
 PQGUI.navigate("character", "attributes");
 
-// Open and close the right-side detail panel.
+// Open and close the right-side detail drawer.
 PQGUI.openPanel("attributes-overview");
 PQGUI.closePanel();
 
@@ -62,7 +62,7 @@ const current = PQGUI.getState();
 ## Files
 
 - `docs/gui-system.js`: module registry, navigation, panel drawer, event bus and local preference persistence.
-- `docs/gui-content.js`: expanded system dossiers, contextual detail panels, local QA checklists and notes.
+- `docs/gui-content.js`: expanded system dossiers, rules, data dictionaries and integration boundaries.\n- `docs/gui-interactive.js`: left-side navigation search, four-tab workbench, record forms, local history and `window.AutoBattleUI`.\n- `window.AutoBattleBridge`: adapter for the live browser character, attributes, inventory and equipment.
 
 Additional API:
 
@@ -75,4 +75,4 @@ const notes = PQGUI.get("expanded:attributes:overview");
 
 ## Runtime boundaries
 
-This is a static GitHub Pages browser build. GUI state and notes are local to the current browser. The menu and panel framework provides extension points and working local UI interactions; it does not create server-backed accounts, cross-player chat, guild synchronization, matchmaking, multiplayer combat, trading or cloud saves. Those require authenticated backend services. Panels whose domain systems are not yet connected are intentionally presented as UI scaffolds rather than pretending those services are live.
+This is a static GitHub Pages browser build. GUI workbench data is stored in browser local storage. The active character, attributes, inventory and equipment are bridged to the browser game's local save. Party invitations, cross-player chat, guild synchronization, matchmaking, multiplayer combat, trading and cloud saves still require authenticated backend services. A local activity status is not a server-confirmed encounter result. Those require authenticated backend services. Panels whose domain systems are not yet connected are intentionally presented as UI scaffolds rather than pretending those services are live.
