@@ -81,3 +81,9 @@ def test_spellbook_fortress_raids_and_events_have_seed_records():
     assert "spellbook:[" in JS
     assert "ranks:[" in JS
     assert "Adventurer,Arena,Guild,Profession" in JS
+
+def test_system_dossiers_and_data_contracts_render_in_management_panels():
+    assert "Detailed system specification & data contract" in JS
+    assert "d?.sections||[]" in JS
+    assert "desc.map(x=>" in JS
+    assert ".ab-spec-grid" in CSS
