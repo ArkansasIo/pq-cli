@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "catalog_id": "loot-crafting",
+  "source": {
+    "kind": "original",
+    "license": "Original ArkansasIo game data",
+    "attribution": "Auto Battle / ArkansasIo",
+    "notes": "Original game data; no paid sourcebook text or artwork."
+  },
+  "records": [
+    {
+      "id": "material_skyiron_ore",
+      "kind": "material",
+      "rarity": "uncommon"
+    },
+    {
+      "id": "material_emberglass",
+      "kind": "material",
+      "rarity": "rare"
+    },
+    {
+      "id": "recipe_skyiron_longsword",
+      "kind": "recipe",
+      "profession": "blacksmithing",
+      "skill_required": 25,
+      "inputs": [
+        {
+          "id": "material_skyiron_ore",
+          "quantity": 8
+        }
+      ],
+      "output": {
+        "id": "item_skyiron_longsword",
+        "quantity": 1
+      }
+    },
+    {
+      "id": "affix_keen_edge",
+      "kind": "affix",
+      "slot": "weapon",
+      "stat": "critical_chance",
+      "value": 0.04
+    }
+  ]
+}
