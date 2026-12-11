@@ -1,4 +1,4 @@
-"""Static coverage checks for every page exposed by the Auto Battle side menu."""
+"""Static coverage checks for every Auto Battle side-menu page."""
 from pathlib import Path
 import re
 
