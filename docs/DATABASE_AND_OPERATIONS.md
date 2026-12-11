@@ -4,8 +4,9 @@
 Supported baseline: MySQL 8.0.21+ with InnoDB and utf8mb4.
 1. Apply `schema/mysql/001_core.sql`.
 2. Apply `schema/mysql/002_seed.sql`.
-3. Configure `AUTOBATTLE_DATABASE_URL` in the server deployment and install the optional MySQL driver.
-4. Back up the database before migrations; test restores regularly.
+3. Install the optional driver with `python -m pip install mysql-connector-python` in the server environment.
+4. Configure `AUTOBATTLE_DATABASE_URL` in the server deployment.
+5. Back up the database before migrations; test restores regularly.
 
 The schema stores account/session records, worlds, characters and attributes, item definitions/instances, equipment, skills, quests, professions, wallets and ledgers, achievements, dungeon/raid definitions and instances, parties, guilds, friends, mail, auctions, trades, PvP matches, world events, audit history, scheduled jobs and versioned character snapshots.
 
