@@ -1,0 +1,47 @@
+"""Coverage for the interactive Auto Battle browser workspace."""
+
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+JS = (ROOT / "docs" / "gui-interactive.js").read_text(encoding="utf-8")
+CSS = (ROOT / "docs" / "gui-system.css").read_text(encoding="utf-8")
+HTML = (ROOT / "docs" / "game.html").read_text(encoding="utf-8")
+
+
+def test_interactive_workspace_is_loaded_after_the_system_dossiers():
+    assert 'src="gui-content.js" defer' in HTML
+    assert 'src="gui-interactive.js" defer' in HTML
+    assert HTML.index('src="gui-content.js" defer') < HTML.index(
+        'src="gui-interactive.js" defer'
+    )
+
+
+def test_left_navigation_and_responsive_right_work_area_are_defined():
+    assert 'grid-template-areas:"navigation content"' in CSS
+    assert ".layout>.menu{grid-area:navigation!important" in CSS
+    assert "@media(max-width:700px)" in CSS
+    assert "abNavSearch" in JS
+    assert "Expand all" in JS
+
+
+def test_all_workspace_tabs_have_real_interaction_handlers():
+    for tab in ("overview", "manage", "records", "history"):
+        assert f'data-ab-tab="{tab}"' in JS
+    for action in (
+        "add", "delete", "toggle-status", "equip", "save",
+        "allocate", "queue", "discover",
+    ):
+        assert f'"{action}"' in JS
+
+
+def test_character_inventory_and_gameplay_state_are_persisted_locally():
+    for field in ("profile", "stats", "inventory", "gear", "abilities", "quests"):
+        assert f"{field}:" in JS
+    assert "localStorage.setItem(KEY" in JS
+    assert "window.AutoBattleUI" in JS
+
+
+def test_navigation_covers_all_registered_game_modules():
+    assert "window.PQGUI.modules" in JS
+    assert "window.PQGUI.navigate" in JS
+    assert "data-gui-page" in JS
