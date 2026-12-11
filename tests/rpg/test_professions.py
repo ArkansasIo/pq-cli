@@ -60,8 +60,9 @@ def test_masterworking_ranks_and_critical_affix_upgrade():
     assert state.rank == 4
     assert critical == {"critical": 25.0}
     assert state.bonuses["critical"] == 25.0
-    for _ in range(8):
-        state.upgrade(materials)
+    for next_rank in range(5, 13):
+        selected = "attack" if next_rank in (8, 12) else None
+        state.upgrade(materials, critical_affix=selected)
     assert state.complete
     with pytest.raises(ValueError):
         state.upgrade(materials)
