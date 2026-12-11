@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "catalog_id": "character-options",
+  "source": {
+    "kind": "original",
+    "license": "Original ArkansasIo game data",
+    "attribution": "Auto Battle / ArkansasIo",
+    "notes": "Original game data; no paid sourcebook text or artwork."
+  },
+  "records": [
+    {
+      "id": "species_aelorian_human",
+      "kind": "species",
+      "name": "Aelorian",
+      "description": "Adaptable descendants of the first skyfarers."
+    },
+    {
+      "id": "species_moonveil_elf",
+      "kind": "species",
+      "name": "Moonveil Elf",
+      "description": "Long-lived wardens attuned to moonlit ley lines."
+    },
+    {
+      "id": "background_wayfinder",
+      "kind": "background",
+      "name": "Wayfinder",
+      "description": "A seasoned explorer of unstable frontiers."
+    },
+    {
+      "id": "class_spellblade",
+      "kind": "class",
+      "name": "Spellblade",
+      "description": "A martial combatant who channels runic magic.",
+      "subclasses": [
+        "runic_duelist",
+        "aether_guardian",
+        "spellbreaker"
+      ]
+    },
+    {
+      "id": "class_warden",
+      "kind": "class",
+      "name": "Warden",
+      "description": "A protector trained to hold dangerous ground.",
+      "subclasses": [
+        "bastion",
+        "wildkeeper",
+        "dawn_sentinel"
+      ]
+    },
+    {
+      "id": "class_arcanist",
+      "kind": "class",
+      "name": "Arcanist",
+      "description": "A scholar who shapes elemental and cosmic forces.",
+      "subclasses": [
+        "stormcaller",
+        "chronist",
+        "void_savant"
+      ]
+    }
+  ]
+}
