@@ -104,7 +104,7 @@ TOWER_FLOORS: tuple[TowerFloorDef, ...] = tuple(
         chapter=(n - 1) // 10 + 1,
         name=(
             f"Floor {n:02d} — Gate of Trials" if n % 10 == 1 else
-            f"Floor {n:02d} — {'Guardian's Reach' if n % 10 == 5 else 'Shattered Halls'}"
+            "Floor {:02d} — {}".format(n, "Guardian's Reach" if n % 10 == 5 else "Shattered Halls")
         ),
         recommended_level=min(CHARACTER_LEVEL_CAP, max(1, (n - 1) * 7 + 1)),
         enemy_power=round(1.0 + (n - 1) * 0.12, 2),
