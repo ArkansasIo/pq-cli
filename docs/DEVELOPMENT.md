@@ -1,4 +1,4 @@
-# Development guide
+# Auto Battle Development Guide
 
 ## Requirements
 
