@@ -11,8 +11,7 @@ from __future__ import annotations
 
 import random
 from dataclasses import dataclass, field
-from enum import StrEnum
-
+from .compat import StrEnum
 from .effects import EffectDef, EffectHost
 from .enums import DamageType
 from .stat_framework import StatBlock, boss_damage, boss_hp
