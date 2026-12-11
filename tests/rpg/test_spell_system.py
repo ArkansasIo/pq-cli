@@ -32,7 +32,7 @@ def test_failed_casts_do_not_consume_resource():
     assert book.resources[SpellResource.FAITH] == 10
     with pytest.raises(ValueError, match="insufficient"):
         book.cast("spell_solar_lance", 10)
-    assert book.resources[SpellResource.FAITH] == 30
+    assert book.resources[SpellResource.FAITH] == 10
 
 
 def test_spellbook_rejects_invalid_loadout():
