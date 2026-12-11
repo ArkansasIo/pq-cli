@@ -22,6 +22,9 @@ def test_every_side_menu_page_has_a_system_dossier():
     data_start = CONTENT.index("const D={")
     data_end = CONTENT.index("D.spellbook=")
     data_keys = set(re.findall(r"^([a-zA-Z0-9_]+):\[", CONTENT[data_start:data_end], re.M))
+    data_keys.update(
+        re.findall(r"^D\\.([a-zA-Z0-9_]+)=\\[", CONTENT, re.M)
+    )
     data_keys.add("spellbook")
     guide_start = CONTENT.index("const G={")
     guide_end = CONTENT.index("const EXTRA={")
