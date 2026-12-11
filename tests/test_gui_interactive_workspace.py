@@ -49,7 +49,7 @@ def test_navigation_covers_all_registered_game_modules():
 def test_browser_workspace_seeds_major_endgame_catalogues():
     assert "dungeons," in JS
     assert "length:100" in JS
-    assert "length:9" in JS
+    assert '"Abyssal"' in JS and "world-tier-" in JS
     assert "weaponNames.map" in JS
     assert "pid===\"bags\"" in JS
     assert "window.AutoBattleBridge.addItem" in JS
