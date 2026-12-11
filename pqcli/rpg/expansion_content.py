@@ -164,7 +164,7 @@ def _build_weapons() -> tuple[GearDef, ...]:
     for i in range(250):
         key, base, slot = _WEAPON_BASES[i % len(_WEAPON_BASES)]
         tier = i // 25
-        rarity = list(ContentRarity)[min(5, tier // 2)]
+        rarity = list(ContentRarity)[min(5, (tier + 1) // 2)]
         level = 1 + tier * 12 + (i % 10)
         prefix = ["Worn", "Tempered", "Runed", "Dreadforged", "Eclipsed",
                   "Starfallen", "Kingsworn", "Abyssal", "Eternal", "Ascendant"][tier]
@@ -197,7 +197,7 @@ def _build_armor() -> tuple[GearDef, ...]:
         slot, piece = _ARMOR_BASES[i % len(_ARMOR_BASES)]
         style, weight = _ARMOR_STYLES[(i // 5) % len(_ARMOR_STYLES)]
         tier = i // 40
-        rarity = list(ContentRarity)[min(5, tier // 2)]
+        rarity = list(ContentRarity)[min(5, (tier + 1) // 2)]
         level = 1 + tier * 12 + (i % 8)
         result.append(GearDef(
             id=f"armor_{i + 1:03d}", name=f"{style} {piece}",
