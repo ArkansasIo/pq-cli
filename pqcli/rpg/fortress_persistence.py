@@ -109,7 +109,12 @@ def import_fortress_state(
         100, progress.highest_cleared_floor + 1
     ):
         raise ValueError("unlocked floor conflicts with clear history")
-    progress.hardcore_eliminated = bool(payload.get("hardcore_eliminated", False))
+    if progress.current_floor > progress.highest_unlocked_floor:
+        raise ValueError("current floor is not unlocked")
+    eliminated = payload.get("hardcore_eliminated", False)
+    if not isinstance(eliminated, bool):
+        raise ValueError("hardcore_eliminated must be a boolean")
+    progress.hardcore_eliminated = eliminated
 
     raw_skills = payload.get("weapon_skills", {})
     if not isinstance(raw_skills, dict):
@@ -141,6 +146,8 @@ def import_fortress_state(
     if any(isinstance(x, bool) or not isinstance(x, int) or x not in progress.cleared_floors for x in first):
         raise ValueError("first-clear claims must refer to cleared floors")
     ledger.claimed_first_clears = set(first)
+    if not ledger.claimed_first_clears.issubset(progress.cleared_floors):
+        raise ValueError("first-clear claims must refer to cleared floors")
     for key, count in repeats.items():
         try:
             floor = int(key)
