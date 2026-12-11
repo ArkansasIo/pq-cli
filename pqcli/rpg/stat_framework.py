@@ -18,8 +18,7 @@ from __future__ import annotations
 import math
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
-from enum import StrEnum
-
+from .compat import StrEnum
 from .enums import DamageType
 from .stats import Attributes
 
