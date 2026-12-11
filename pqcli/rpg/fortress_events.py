@@ -43,6 +43,7 @@ OBJECTIVE_CATALOG = (
     FloorObjective("disable_obelisks", "Silence the Obelisks", "Disable hostile warding structures.", 5, 30),
     FloorObjective("hunt_elites", "Hunt the Elite Wardens", "Defeat marked elite enemies in the region.", 3, 35),
     FloorObjective("recover_relics", "Recover the Lost Relics", "Locate relic fragments hidden across the floor.", 6, 25),
+    FloorObjective("escort_caravan", "Escort the Supply Caravan", "Protect the expedition convoy through hostile ground.", 1, 30),
 )
 HAZARD_CATALOG = (
     FloorHazard("cinderfall", "Cinderfall", HazardKind.FIRE, 2, "Fire resistance and movement between eruptions."),
