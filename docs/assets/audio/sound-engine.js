@@ -1,0 +1,101 @@
+/* Original procedural RPG sound engine. No bundled or sampled music.
+ * Call PQAudio.unlock() from a click/tap before requesting playback.
+ */
+(() => {
+  "use strict";
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  let context = null;
+  let master = null;
+  let muted = false;
+  let unlocked = false;
+  const active = new Set();
+
+  function ensure() {
+    if (!AudioContextClass) return null;
+    if (!context) {
+      context = new AudioContextClass();
+      master = context.createGain();
+      master.gain.value = muted ? 0 : 0.22;
+      master.connect(context.destination);
+    }
+    return context;
+  }
+  function track(node) {
+    active.add(node);
+    node.addEventListener?.("ended", () => active.delete(node), { once: true });
+    return node;
+  }
+  function tone(frequency, duration, options = {}) {
+    const ctx = ensure();
+    if (!ctx || !unlocked) return false;
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const start = ctx.currentTime;
+    oscillator.type = options.wave || "sine";
+    oscillator.frequency.setValueAtTime(Math.max(30, frequency), start);
+    if (options.endFrequency) {
+      oscillator.frequency.exponentialRampToValueAtTime(
+        Math.max(30, options.endFrequency), start + duration
+      );
+    }
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(options.volume || 0.16, start + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    oscillator.connect(gain);
+    gain.connect(master);
+    oscillator.start(start);
+    oscillator.stop(start + duration + 0.02);
+    track(oscillator);
+    return true;
+  }
+  function sequence(notes, gap = 0.12) {
+    const ctx = ensure();
+    if (!ctx || !unlocked) return false;
+    notes.forEach((note, index) => {
+      window.setTimeout(() => tone(note[0], note[1], { wave: note[2] || "triangle" }), index * gap * 1000);
+    });
+    return true;
+  }
+  const api = {
+    async unlock() {
+      const ctx = ensure();
+      if (!ctx) return false;
+      await ctx.resume();
+      unlocked = true;
+      return true;
+    },
+    setVolume(value) {
+      const ctx = ensure();
+      if (!ctx) return;
+      master.gain.setTargetAtTime(muted ? 0 : Math.max(0, Math.min(1, value)), ctx.currentTime, 0.04);
+    },
+    mute(value = !muted) {
+      muted = Boolean(value);
+      if (master && context) master.gain.setTargetAtTime(muted ? 0 : 0.22, context.currentTime, 0.04);
+      return muted;
+    },
+    ui() { return sequence([[660, .055], [880, .07]], .065); },
+    hit() { return tone(115, .13, { wave: "sawtooth", endFrequency: 55, volume: .2 }); },
+    critical() { return sequence([[220, .08, "sawtooth"], [440, .08, "square"], [880, .16, "triangle"]], .075); },
+    heal() { return sequence([[523, .13], [659, .13], [784, .2]], .11); },
+    levelUp() { return sequence([[392, .12], [523, .12], [659, .12], [784, .28]], .13); },
+    quest() { return sequence([[587, .1], [740, .1], [880, .22]], .1); },
+    ambient() {
+      const ctx = ensure();
+      if (!ctx || !unlocked) return false;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = 55;
+      gain.gain.value = .018;
+      osc.connect(gain); gain.connect(master); osc.start();
+      active.add(osc);
+      return true;
+    },
+    stopAll() {
+      for (const node of active) { try { node.stop(); } catch (_) {} }
+      active.clear();
+    }
+  };
+  window.PQAudio = Object.freeze(api);
+})();
