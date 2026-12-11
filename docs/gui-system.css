@@ -3,3 +3,6 @@
 /* Keep the overlay truly hidden when the drawer is closed. */
 .gui-drawer-backdrop[hidden]{display:none!important}
 body.gui-panel-open{overflow:hidden}
+
+/* Guide & Design information hierarchy */
+.gui-page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}.gui-page-intro{padding:16px 18px;background:linear-gradient(135deg,#252116,#171717 65%);border:1px solid #74633d;border-left:4px solid var(--gold);margin:12px 0}.gui-lead{font-size:1.08rem;line-height:1.55;color:var(--text);margin:0 0 7px}.gui-page-intro .small{max-width:920px;margin:0}.gui-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.gui-detail-card{position:relative;min-width:0;padding:13px;background:#151515;border:1px solid #414141;border-top:2px solid #89764a}.gui-detail-index{color:var(--gold);font-size:.72rem;letter-spacing:.12em}.gui-detail-card h3{font-size:1rem;color:var(--accent);font-weight:normal;margin:7px 0}.gui-detail-card p{font-size:.88rem;color:var(--muted);margin:0}.gui-section-label{font-size:.72rem;letter-spacing:.16em;color:var(--gold);padding:7px 0;border-bottom:1px solid var(--line);margin:15px 0 9px}@media(max-width:700px){.gui-detail-grid{grid-template-columns:1fr}.gui-page-intro{padding:12px}}
