@@ -54,10 +54,17 @@ HAZARD_CATALOG = (
     FloorHazard("sky_pressure", "Sky Pressure", HazardKind.WIND, 1, "Use cover and anchor points."),
 )
 FORTRESS_EVENTS = tuple(
-    FortressEvent(f"fortress_event_{index + 1:02d}", f"{objective.name}: {hazard.name}",
-        1 + (index % 10) * 10, min(100, 10 + (index % 10) * 10),
-        20 + (index % 3) * 10, objective, hazard)
-    for index, (objective, hazard) in enumerate(zip(OBJECTIVE_CATALOG, HAZARD_CATALOG))
+    FortressEvent(
+        f"fortress_event_{index + 1:02d}",
+        f"{OBJECTIVE_CATALOG[index % len(OBJECTIVE_CATALOG)].name}: "
+        f"{HAZARD_CATALOG[index % len(HAZARD_CATALOG)].name}",
+        1 + index * 10,
+        10 + index * 10,
+        20 + (index % 3) * 10,
+        OBJECTIVE_CATALOG[index % len(OBJECTIVE_CATALOG)],
+        HAZARD_CATALOG[index % len(HAZARD_CATALOG)],
+    )
+    for index in range(10)
 )
 
 @dataclass
