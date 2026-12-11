@@ -1,6 +1,4 @@
-from enum import StrEnum
-
-
+from .compat import StrEnum
 class RaceId(StrEnum):
     HUMAN = "human"
     ELF = "elf"
