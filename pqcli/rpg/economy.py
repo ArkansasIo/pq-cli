@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from dataclasses import dataclass, field
 
 
@@ -28,7 +30,10 @@ class Market:
         return True
 
     def search(self, item_id: str) -> list[MarketOrder]:
-        return sorted((o for o in self.orders.values() if o.item_id == item_id), key=lambda o: o.unit_price)
+        return sorted(
+            (order for order in self.orders.values() if order.item_id == item_id),
+            key=lambda order: order.unit_price,
+        )
 
 
 @dataclass
