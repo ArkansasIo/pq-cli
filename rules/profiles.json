@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "catalog_id": "profiles",
+  "source": {
+    "kind": "original",
+    "license": "CC BY 4.0 applies only to SRD-derived material actually incorporated; this profile contains metadata only.",
+    "attribution": "Auto Battle / ArkansasIo",
+    "notes": "Original game data; no paid sourcebook text or artwork."
+  },
+  "records": [
+    {
+      "id": "rules_profile_srd_5_2_1",
+      "name": "SRD 5.2.1 compatibility profile",
+      "version": "5.2.1",
+      "status": "metadata_only",
+      "source_url": "https://www.dndbeyond.com/srd"
+    },
+    {
+      "id": "rules_profile_srd_5_1_legacy",
+      "name": "SRD 5.1 legacy compatibility profile",
+      "version": "5.1",
+      "status": "metadata_only",
+      "source_url": "https://www.dndbeyond.com/srd"
+    }
+  ]
+}
