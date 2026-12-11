@@ -1,7 +1,5 @@
 from dataclasses import dataclass, field
-from enum import StrEnum
-
-
+from .compat import StrEnum
 class ServerStatus(StrEnum):
     OFFLINE = "offline"
     STARTING = "starting"
