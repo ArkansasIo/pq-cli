@@ -1,7 +1,7 @@
 """Static coverage checks for every Auto Battle side-menu page."""
+
 import re
 from pathlib import Path
-
 
 ROOT = Path(__file__).resolve().parents[1]
 GUI = (ROOT / "docs" / "gui-system.js").read_text(encoding="utf-8")
@@ -43,9 +43,9 @@ def test_every_side_menu_page_has_a_system_dossier():
 
 def test_every_page_renders_four_management_panels():
     assert 'panels:["overview","rules","data","operations"]' in CONTENT
-    assert 'd.panels.map((key,i)' in CONTENT
+    assert "d.panels.map((key,i)" in CONTENT
     assert 'data-exp-panel="' in CONTENT
-    assert 'window.PQGUI.getSystemDossier=id=>' in CONTENT
+    assert "window.PQGUI.getSystemDossier=id=>" in CONTENT
 
 
 def test_all_gui_assets_are_loaded_by_the_game_page():
