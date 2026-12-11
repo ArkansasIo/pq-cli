@@ -12,8 +12,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass, field
-from enum import StrEnum
-
+from .compat import StrEnum
 from .stat_framework import SubStatId
 
 
