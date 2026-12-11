@@ -180,6 +180,8 @@ class TemperingState:
             raise ValueError("Profession skill too low")
         if not 0 <= roll <= 1:
             raise ValueError("roll must be between 0 and 1")
+        if any(existing.affix_id == recipe.affix_id for existing in self.affixes):
+            raise ValueError("This tempering affix is already applied")
         if any(materials.get(item, 0) < qty for item, qty in recipe.material_cost.items()):
             raise ValueError("Insufficient tempering materials")
         for item, qty in recipe.material_cost.items():
@@ -211,15 +213,23 @@ class MasterworkState:
             raise ValueError("material_cost must be positive")
         if materials.get("masterwork-core", 0) < material_cost:
             raise ValueError("Insufficient masterworking materials")
-        if self.rank == 0 and not self.base_affixes:
+        if not self.base_affixes:
             raise ValueError("Item has no masterworkable affixes")
+        next_rank = self.rank + 1
+        is_critical_rank = next_rank in (4, 8, 12)
+        if is_critical_rank and critical_affix is None:
+            raise ValueError("Select an affix for the critical masterwork upgrade")
+        if not is_critical_rank and critical_affix is not None:
+            raise ValueError("Critical affix selection is only valid at ranks 4, 8 and 12")
+        if critical_affix is not None and critical_affix not in self.base_affixes:
+            raise ValueError("Critical affix is not present on this item")
+        if any(value < 0 for value in self.base_affixes.values()):
+            raise ValueError("Masterwork base affixes cannot be negative")
         materials["masterwork-core"] -= material_cost
-        self.rank += 1
-        multiplier = 1.25 if self.rank in (4, 8, 12) else 0.05
+        self.rank = next_rank
+        multiplier = 1.25 if is_critical_rank else 0.05
         targets = self.base_affixes
-        if self.rank in (4, 8, 12) and critical_affix:
-            if critical_affix not in self.base_affixes:
-                raise ValueError("Critical affix is not present on this item")
+        if is_critical_rank:
             self.critical_affix = critical_affix
             targets = {critical_affix: self.base_affixes[critical_affix]}
         applied: dict[str, float] = {}
