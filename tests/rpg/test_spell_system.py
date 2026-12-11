@@ -26,7 +26,7 @@ def test_failed_casts_do_not_consume_resource():
     book = Spellbook()
     book.learn("spell_solar_lance")
     book.equip("spell_solar_lance")
-    book.restore_resource(SpellResource.FAITH, 30)
+    book.restore_resource(SpellResource.FAITH, 10)
     with pytest.raises(ValueError, match="level"):
         book.cast("spell_solar_lance", 1)
     assert book.resources[SpellResource.FAITH] == 30
