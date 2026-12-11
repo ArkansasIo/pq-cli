@@ -92,3 +92,9 @@ from .professions import (
 )
 
 from .crafting_service import CraftingService, GearUpgradeRecord
+
+from .honors import (
+    ADVENTURER_RANKS, ARENA_RANKS, GUILD_RANKS, PROFESSION_RANKS,
+    RANK_BY_ID, RANK_CATALOG, TITLE_BY_ID, TITLE_CATALOG, HonorProgress,
+    RankDef, RankTrack, TitleDef, titles_for_category,
+)
