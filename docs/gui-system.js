@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const specs=[
 ["guide","Guide & Design","overview:Project Overview,world:World & Region Design,character:Character Progression,combat:Combat & Encounters,gear:Items Gear & Rewards,bestiary:Creatures & Bosses,activities:Dungeons Raids & Events,multiplayer:Online & Social Systems,roadmap:Build Status & Roadmap"],
-["character","Character","profile:Profile,progression:Level 1–720 Progression,attributes:Attributes & Derived Stats,talents:Talents & Specializations,skills:Skills & Abilities,spellbook:Spellbook & Magic,reputation:Reputation & Renown,companions:Companions & Mounts"],
+["character","Character","profile:Profile,ranks:Rank & Title Collection,progression:Level 1–720 Progression,attributes:Attributes & Derived Stats,talents:Talents & Specializations,skills:Skills & Abilities,spellbook:Spellbook & Magic,reputation:Reputation & Renown,companions:Companions & Mounts"],
 ["inventory","Inventory & Gear","bags:Bags & Inventory,equipment:Equipment Manager,armory:Armory & Transmog,elden:Elden Ring Item Library,enhance:Enhancement & Tempering,gems:Runes Gems & Sockets"],
 ["combat","Combat Systems","hud:Combat HUD & Targeting,abilities:Ability Configuration,effects:Status Effects & Ailments,pve:PvE Build Planner,pvp:PvP Build Planner"],
 ["world","World & Exploration","map:World Map,worldtiers:World Difficulty Tiers,biomes:Zones & Biomes,events:World Events,fortresses:Fortresses & Strongholds,gathering:Gathering Routes"],
