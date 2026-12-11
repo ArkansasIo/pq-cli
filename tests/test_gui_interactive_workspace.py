@@ -68,3 +68,9 @@ def test_every_remaining_game_page_has_a_domain_specific_form():
     )
     for page_id in page_ids:
         assert f"{page_id}:pageConfig(" in JS
+
+def test_tower_fortress_and_world_tiers_enforce_sequential_unlocks():
+    assert "function advanceRecord(id,r,rows)" in JS
+    assert "Clear the previous floor" in JS
+    assert "Complete the previous world-tier guardian trial" in JS
+    assert "next.status=\"Available\"" in JS
