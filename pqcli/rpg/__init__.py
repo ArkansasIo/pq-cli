@@ -93,7 +93,14 @@ from .professions import (
 
 from .crafting_service import CraftingService, GearUpgradeRecord
 
-from .fortress_climb import (\n    FORTRESS_FLOORS, FLOOR_BY_NUMBER, UNIQUE_WEAPON_CATALOG, DeathMode,\n    FloorStatus, FortressFloor, FortressParty, FortressProgress,\n    UniqueWeaponDef, WeaponSkillProgress, available_unique_weapons,\n    validate_fortress_catalog,\n)\n\nfrom .honors import (
+from .fortress_climb import (
+    FORTRESS_FLOORS, FLOOR_BY_NUMBER, UNIQUE_WEAPON_CATALOG, DeathMode,
+    FloorStatus, FortressFloor, FortressParty, FortressProgress,
+    UniqueWeaponDef, WeaponSkillProgress, available_unique_weapons,
+    validate_fortress_catalog,
+)
+
+from .honors import (
     ADVENTURER_RANKS, ARENA_RANKS, GUILD_RANKS, PROFESSION_RANKS,
     RANK_BY_ID, RANK_CATALOG, TITLE_BY_ID, TITLE_CATALOG, HonorProgress,
     RankDef, RankTrack, TitleDef, titles_for_category,
