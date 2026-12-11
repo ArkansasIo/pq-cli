@@ -184,3 +184,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .ab-equipment-summary span{padding:5px 8px;background:#11161b;border:1px solid #51452f;color:#cfc3a9;font-size:.75rem}
 .ab-character-actions button{padding:7px 10px;background:linear-gradient(#75603a,#30291e);border:1px solid #a98a54;color:#fff0c5;cursor:pointer}
 @media(max-width:760px){.ab-top-detail{grid-template-columns:1fr}.ab-character-sheet{grid-template-columns:1fr}.ab-avatar-stage{min-height:240px}.ab-slot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Compact top-anchored workspace: keep navigation, page context and panels close to the header. */
+.gui-workspace{display:flex;flex-direction:column;gap:8px}
+.gui-page-head{margin:0!important;padding:8px 10px!important;gap:8px!important}
+.gui-page-head h2,.gui-page-head h3{margin:2px 0!important;line-height:1.2}
+.gui-page-head p{margin:3px 0!important}
+.gui-subnav{margin:0!important;padding:6px 8px!important;gap:5px!important}
+.gui-subnav button{padding:7px 9px!important;min-height:34px}
+.gui-page-intro{margin:0!important;padding:5px 9px!important}
+.gui-page-intro p{margin:2px 0!important}
+.gui-detail-grid{margin:0 0 4px!important}
+.gui-kpi{margin:0!important;gap:6px!important}
+.gui-kpi>div{padding:7px 9px!important}
+.gui-section-label{margin:2px 0 0!important;padding:5px 0!important}
+#guiPanelGrid{margin-top:0!important;gap:8px!important}
+#guiPanelGrid>.ab-toolbar{margin:0!important}
+#guiPanelGrid>.ab-metrics{margin:0!important}
+#guiPanelGrid .ab-card{padding:12px}
+#guiPanelGrid .ab-character-sheet{gap:10px}
+#guiPanelGrid .ab-avatar-stage{min-height:250px}
+@media(max-width:700px){
+ .gui-workspace{gap:6px}
+ .gui-page-head{padding:7px!important}
+ .gui-subnav{padding:5px!important}
+ .gui-page-intro{padding:4px 7px!important}
+ .gui-kpi>div{padding:6px!important}
+}
