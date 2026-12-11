@@ -34,6 +34,10 @@ jobs:
         run: node --check docs/gui-content.js
       - name: Validate interactive workspace JavaScript
         run: node --check docs/gui-interactive.js
+      - name: Validate inline browser game scripts
+        run: |
+          node -e 'const fs=require("fs");const html=fs.readFileSync("docs/game.html","utf8");const scripts=[...html.matchAll(/<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)];scripts.forEach((m,i)=>fs.writeFileSync("/tmp/auto-battle-inline-"+i+".js",m[1]));'
+          for script in /tmp/auto-battle-inline-*.js; do node --check "$script"; done
       - uses: actions/cache@v4
         with:
           path: ~/.cache/pqcli/pq-web
