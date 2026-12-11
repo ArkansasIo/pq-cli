@@ -18,3 +18,13 @@ def test_repeat_rewards_obey_daily_limit():
 def test_rewards_validate_floor_range():
     with pytest.raises(ValueError):
         rewards_for_floor(0)
+
+
+def test_invalid_reward_claim_does_not_mutate_ledger():
+    ledger = RewardLedger()
+    with pytest.raises(ValueError):
+        ledger.claim_first_clear(101, {101})
+    with pytest.raises(ValueError):
+        ledger.claim_repeat(101, {101})
+    assert ledger.claimed_first_clears == set()
+    assert ledger.repeat_claim_counts == {}
