@@ -28,6 +28,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validate browser JavaScript syntax
+        run: node --check docs/gui-system.js && node --check docs/gui-content.js && node --check docs/gui-interactive.js
       - uses: actions/cache@v4
         with:
           path: ~/.cache/pqcli/pq-web
