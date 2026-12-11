@@ -1,197 +1,105 @@
-<p align="center">
-  <img alt="Progress Quest" src="http://progressquest.com/pq.png">
-</p>
+# Auto Battle
 
-Relive the great adventure… this time in the terminal realm!
+**Auto Battle** is a fantasy RPG and autobattle project with a Python terminal edition, a browser companion, and an expanding RPG systems library.
 
-## Project site
+> The project keeps the historical `pqcli` Python package and command-line executable for compatibility. The product and browser experience are branded **Auto Battle**.
 
-- [Browser edition](https://arkansasio.github.io/pq-cli/)
-- [ARPG / MMORPG systems documentation](https://arkansasio.github.io/pq-cli/guide.html)
+## Project links
 
+- **Play the browser edition:** https://arkansasio.github.io/pq-cli/
+- **Systems and design guide:** https://arkansasio.github.io/pq-cli/guide.html
+- **Source repository:** https://github.com/ArkansasIo/pq-cli
+- **Build and deployment status:** https://github.com/ArkansasIo/pq-cli/actions
 
-- Progress Quest site:  http://progressquest.com/
-- Online version:       http://progressquest.com/play/
-- Original version:     https://bitbucket.org/grumdrig/pq
+## What Auto Battle contains
 
-## Browser GUI workspace
+### Playable foundations
+- Python terminal game with rich curses and basic terminal interfaces.
+- Character roster saves, backups, and character import/export.
+- Browser character creation and local progression.
+- Browser inventory, equipment, crafting, activities and save import/export.
+- Searchable equipment and item reference catalogue.
+- Responsive browser GUI with navigable modules, subpages and local detail panels.
 
-The browser edition includes a modular GUI workspace with 11 navigation modules, 52 subpages and 156 generated panel/subpanel entry points. It exposes `window.PQGUI` for module registration, navigation, panel control, events and local preference state. See the [GUI API guide](docs/gui-api.md). These interfaces are local browser UI; online multiplayer, guild, chat, matchmaking and cloud-save services still require a backend.
+### RPG systems library
+- Character attributes, derived stats, resources, classes and specializations.
+- Skills, talents, traits, buffs, debuffs and combat effects.
+- Equipment definitions, item rarity, affixes, crafting and economy models.
+- Zones, biomes, quests, dungeons, raids, encounters and loot.
+- Creature bestiary, elite modifiers, bosses and Archboss encounter definitions.
+- Party, guild, social, PvP and MMO domain models.
 
-## Elden Ring-inspired equipment catalogue
+Some systems are structured domain data or interface foundations rather than fully connected gameplay. The browser edition is a static GitHub Pages application. Real-time multiplayer, accounts, cross-player chat, guild synchronization, matchmaking, shared trading and cloud persistence require a separately deployed authoritative backend.
 
-The browser edition includes a searchable equipment reference under **Inventory & Gear → Elden Ring catalogue**. Create or load a character, open the catalogue, then add entries to the inventory. Weapons, four-piece armor-set collections, talismans, and spell collectibles can be equipped in supported slots; armor contributes defense and weapons contribute attack power. Consumables, key items, and crafting materials are currently collectible reference entries.
+## Browser edition
 
-The data is stored in:
-- [Reference name catalogue](docs/elden-ring-catalog.json)
-- [Playable item database](docs/elden-ring-items.json)
+Open the [Auto Battle browser game](https://arkansasio.github.io/pq-cli/). The [Guide & Design workspace](https://arkansasio.github.io/pq-cli/game.html) explains the world, character, combat, equipment, bestiary, activities, multiplayer boundaries and project roadmap.
 
-The playable database currently contains 447 game-balanced records: 71 weapons, 208 individual armor pieces (four per listed set), 43 talismans, 44 spells/incantations, 41 consumables/key items, and 40 crafting materials. Item levels, rarity, attack power, and defense are PQ-CLI balance values, not official Elden Ring statistics. This is a fan-made, non-exhaustive reference and is not affiliated with or endorsed by the Elden Ring rights holders.
+The GUI exposes `window.PQGUI` for navigation, panels, events and local preference state. See [docs/gui-api.md](docs/gui-api.md). Local browser state is not a shared online account or server save.
 
-## Features
+## Install the terminal edition
 
-- Faithful port of the game logic
-- Saves (with backups) to `$XDG_CONFIG_HOME/pqcli/save.dat`
-- Terminal interface that comes in 2 flavors:
-    - Rich and colorful (`--curses`, default)
-    - Minimal, suitable for raw grind (`--basic`)
-- Ideal to run on your server
+Requirements: Python 3.10 or newer.
 
-## How it looks like
-
-Curses interface:
-
-![Screenshot](screen-curses-logo.png)
-![Screenshot](screen-curses.png)
-
-Basic interface:
-
-![Screenshot](screen-basic.png)
-
-## How to install
-
-If you have Python 3.10 or newer, just run `pip install --user pqcli` and you're good to go!
-Then type `pqcli` to run the game.
-
-In case if you want to use the git version, the process is just a bit more complex:
-
-```console
-$ git clone https://github.com/rr-/pq-cli.git
-$ cd pq-cli
-$ pip install --user .
-```
-
-## Docker / Docker Compose
-
-The repository includes a `Dockerfile` and `docker-compose.yml` that run the
-game with `--basic` and keep save data in a persistent named volume.
-
-There is no registry pipeline required for this setup: build locally, then run
-with Compose.
-
-```console
-# Build image locally from the Dockerfile
-docker compose build
-
-# First run (interactive): create your character in the shared save volume
-docker compose run --rm pqcli-init
-
-# Later runs on a server (detached, default save slot 1):
-docker compose up -d pqcli
-
-# List existing saves in the same volume:
-docker compose run --rm pqcli-init pqcli --basic --list-saves
-
-# Change detached slot if needed (example: slot 2):
-PQCLI_SAVE_SLOT=2 docker compose up -d pqcli
-
-# Follow logs / stop detached container:
-docker compose logs -f pqcli
-docker compose stop pqcli
-```
-
-On first run, if no save data exists in the mounted volume, `pqcli` will
-automatically launch an interactive character-creation bootstrap in CLI mode
-before starting the normal interface.
-
-For server usage, run first-time setup without a forced slot (`pqcli-init`),
-then run the long-lived detached service (`pqcli`) that loads slot `1` by
-default.
-
-## Customizing the adventure
-
-All word lists (monsters, spells, equipment, races, classes, titles and so on)
-live in JSON files. To change them, copy the built-in files somewhere and edit
-them:
-
-```console
-$ pqcli --dump-data ~/.config/pqcli/data
-```
-
-On startup, pqcli reads `$XDG_CONFIG_HOME/pqcli/data/` (or the directory
-given with `--data-dir DIR`). Each `NAME.json` there replaces the built-in
-list of the same name. Files you leave out fall back to the built-in lists,
-so you can delete the copies you don't change. If a file is malformed, pqcli
-prints what is wrong and refuses to start.
-
-The available files are `spells`, `offense_attrib`, `defense_attrib`,
-`offense_bad`, `defense_bad`, `shields`, `armors`, `weapons`, `specials`,
-`item_attrib`, `item_ofs`, `boring_items`, `monsters`, `races`, `classes`,
-`titles`, `impressive_titles` and `combat_verbs`.
-
-For example, to vary the combat descriptions, create `combat_verbs.json`.
-`{target}` is replaced with the enemy:
-
-```json
-[
-  "Executing {target}",
-  "In a fierce battle to thwart {target}",
-  "Fighting bravely against {target}",
-  "Kicking the butt of {target}"
-]
-```
-
-A few things to keep in mind:
-
-- Order matters in `spells.json`: spells are learned roughly from the top
-  down, so keep weaker spells first.
-- Titles near the top of `titles.json` show up more often.
-- Stats in `races.json` and `classes.json` are written as `STR`, `CON`,
-  `DEX`, `INT`, `WIS`, `CHA`, `HP Max` or `MP Max`.
-- Existing characters keep their race and class even if you remove them from
-  the lists.
-
-## Moving characters to and from the web version
-
-pqcli reads and writes the `.pqw` files that the
-[web version](http://progressquest.com/play/)'s roster page saves and
-loads. A character keeps its random number generator state either way, so
-it carries on exactly as it would have where it came from.
-
-- In either interface, pick *Import* or *Export* from the main menu.
-- From the command line:
-
-  ```console
-  $ pqcli --import-save Grumdrig.pqw
-  $ pqcli --list-saves
-  1. Grumdrig
-  $ pqcli --export-save 1 Grumdrig.pqw
-  ```
-
-Export never overwrites an existing file. pqcli plays offline only, so
-online realm, guild and motto settings are dropped on import, with a
-warning.
-
-## Contributing
+The published Python distribution and executable retain their compatibility names:
 
 ```sh
-# Clone the repository:
-git clone https://github.com/rr-/pq-cli.git
-cd pq-cli
-
-# Install to a local venv:
-uv sync
-
-# Install the git hooks (formatting, linting, commit messages):
-uv run prek install
-
-# Run the game and the tests:
-just run
-just test
+python -m pip install --user pqcli
+pqcli
 ```
 
-This project uses [uv](https://docs.astral.sh/uv/) for packaging.
-Install instructions are available at [uv#installation](https://docs.astral.sh/uv/getting-started/installation/).
-The `justfile` needs [just](https://github.com/casey/just); without it, use
-`uv run pqcli` and `uv run pytest`.
+For a source checkout:
 
-## Troubleshooting
+```sh
+git clone https://github.com/ArkansasIo/pq-cli.git
+cd pq-cli
+python -m pip install --user .
+pqcli
+```
 
-### `_curses.error: init_pair() returned ERR`
+The terminal command and Python import package remain `pqcli`; this is intentional to avoid breaking existing installations, scripts and save paths.
 
-If running on Linux and you get the error `_curses.error: init_pair() returned ERR`,
-try making sure that your `$TERM` variable is set to a value which supports
-256 colors, such as via the following:
+## Docker
 
-    TERM=xterm-256color pqcli
+Build and run locally:
 
+```sh
+docker compose build
+docker compose run --rm pqcli-init
+docker compose up -d pqcli
+docker compose logs -f pqcli
+```
+
+Docker Compose keeps roster data in its named persistent volume. See [docker-compose.yml](docker-compose.yml) for service definitions.
+
+## Development
+
+```sh
+uv sync
+uv run pytest -q
+uv run prek run --all-files --show-diff-on-failure
+```
+
+For serial test execution while debugging:
+
+```sh
+uv run pytest -n0 -q
+```
+
+See:
+- [Development guide](docs/DEVELOPMENT.md)
+- [Architecture overview](docs/ARCHITECTURE.md)
+- [UML diagrams](docs/UML.md)
+- [Contribution guide](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [RPG/MMORPG roadmap](docs/RPG_MMO_ROADMAP.md)
+
+## Content and licensing
+
+Auto Battle includes inherited upstream components and original project contributions. The original upstream MIT notice is retained for the code it covers. Original Auto Battle-authored content, documentation, designs and assets are covered by the separate project contribution notice in [LICENSE-AUTOBATTLE.md](LICENSE-AUTOBATTLE.md), unless a file states otherwise. Third-party names and references remain the property of their respective owners.
+
+Do not assume that a third-party game's name, lore, art, audio or proprietary data is included under this project's license. Auto Battle's game content should use original names, writing, designs and assets, plus third-party material only where its license permits.
+
+## Project status
+
+This repository combines a playable legacy terminal foundation with an expanding browser game and RPG systems framework. Check the linked roadmap and automated workflows before treating any planned or scaffolded system as production-ready.
