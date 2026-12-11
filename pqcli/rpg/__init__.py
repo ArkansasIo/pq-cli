@@ -10,6 +10,13 @@ from .character import Character
 from .combat import Attack, CombatEngine, CombatResult
 from .crafting import CraftingBook, Material, Recipe
 from .economy import Market, MarketOrder, Wallet
+from .development import (
+    AFFIX_CATALOG, ARMY_UNIT_CATALOG, CLASS_CATALOG, EFFECT_CATALOG,
+    SUBCLASS_CATALOG, TRAIT_CATALOG, ActiveStatus, AffixDef, Army, ArmyRole,
+    ArmyStack, ArmyUnitDef, CharacterDevelopment, ClassDef, DamageDelivery,
+    DamageSchool, EffectSpec, GearRoll, StatusController, SubclassDef,
+    TraitDef, TraitProgress, catalog_summary,
+)
 from .effects import (
     ActiveEffect, CleanseType, EffectCategory, EffectDef, EffectHost,
     EffectKind, ImmunityKind, StackMode,
