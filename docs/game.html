@@ -23,6 +23,8 @@
 body.title-reduced-motion .title-sun{filter:none}body.title-reduced-motion .title-menu button{transition:none}
 @media(max-width:650px){.title-content{margin:0 auto;padding:20px 12px}.title-knight{left:-2%;height:35%;opacity:.65}.title-castle{right:-7%;width:55%;bottom:16%;opacity:.65}.title-content h1{font-size:clamp(2.6rem,13vw,4.2rem)}.title-menu{width:min(88%,290px)}.title-menu button{padding:9px}}
 @media(prefers-reduced-motion:reduce){.title-menu button{transition:none}}
+
+.credits-card{text-align:center;max-height:84vh;overflow:auto}.credits-card h2{margin:8px 0 4px}.credits-card h3{font-size:1.6rem;font-weight:normal;color:#e5d5b2;letter-spacing:.12em;margin:5px 0}.credits-card p{line-height:1.55}.credits-role{font-size:.64rem!important;letter-spacing:.2em;color:#b99a62!important;margin:20px 0 4px}.credits-divider{color:#c9a66b;margin:10px}.credits-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:18px 0}.credits-links a{color:#d9bd84;text-decoration:underline;text-underline-offset:3px;font-size:.82rem}.credits-thanks{font-family:Georgia,serif;font-style:italic;color:#d7c29c!important;margin:20px 0}
 </style>
 <link rel="stylesheet" href="gui-system.css">
 </head>
@@ -40,6 +42,7 @@ body.title-reduced-motion .title-sun{filter:none}body.title-reduced-motion .titl
       <button type="button" id="titleNew">New Game</button>
       <button type="button" id="titleLoad">Load Game</button>
       <button type="button" id="titleSettings">Settings</button>
+      <button type="button" id="titleCredits">Credits</button>
       <button type="button" id="titleExit">Exit Game</button>
     </nav>
     <p class="title-status" id="titleStatus">A single-player browser adventure · Local save</p>
@@ -51,6 +54,23 @@ body.title-reduced-motion .title-sun{filter:none}body.title-reduced-motion .titl
       <p>Character saves are stored locally in this browser. Online accounts and cloud saves are not connected.</p>
       <button type="button" id="titleOptionsClose">Return</button>
     </div>
+  <div class="title-options" id="title-credits" hidden role="dialog" aria-modal="true" aria-labelledby="creditsHeading">
+    <div class="title-options-card credits-card">
+      <p class="title-eyebrow">THE HANDS BEHIND THE ADVENTURE</p>
+      <h2 id="creditsHeading">Developer Credits</h2>
+      <div class="credits-divider">✦</div>
+      <p class="credits-role">DEVELOPMENT &amp; PROJECT DIRECTION</p>
+      <h3>ArkansasIo</h3>
+      <p>Creator and project maintainer of Auto Battle.</p>
+      <p class="credits-role">GAME &amp; WEB IMPLEMENTATION</p>
+      <p>Auto Battle browser experience, game systems, interface and project documentation.</p>
+      <p class="credits-role">ACKNOWLEDGEMENTS</p>
+      <p>This repository includes inherited Progress Quest code and open-source components. Their original authors retain their respective rights and licenses. Third-party libraries and assets remain credited under their own license terms.</p>
+      <div class="credits-links"><a href="../LICENSE.md">Upstream license</a><a href="../LICENSE-AUTOBATTLE.md">Auto Battle license</a><a href="../CONTRIBUTING.md">Contributing</a></div>
+      <p class="credits-thanks">Thank you for playing.</p>
+      <button type="button" id="titleCreditsClose">Return</button>
+    </div>
+  </div>
   </div>
 </section>
 \n<header class="mast" id="game-mast" hidden><h1>PROGRESS QUEST</h1><p>The browser adventure · an independent companion to the pq-cli project</p></header>
@@ -114,6 +134,9 @@ $("titleNew").onclick=showCharacterCreation;
 $("titleContinue").onclick=()=>{if(hasBrowserSave())begin(true);else{titleStatus.textContent="No local save found · Begin a new adventure";showCharacterCreation()}};
 $("titleLoad").onclick=()=>{if(hasBrowserSave())begin(true);else{titleStatus.textContent="No browser save found · Create a character first";showCharacterCreation()}};
 $("titleSettings").onclick=()=>{$("title-options").hidden=false};
+$("titleCredits").onclick=()=>{$("title-credits").hidden=false;$("titleCreditsClose").focus()};
+$("titleCreditsClose").onclick=()=>{$("title-credits").hidden=true;$("titleCredits").focus()};
+
 $("titleOptionsClose").onclick=()=>{$("title-options").hidden=true};
 $("titleReducedMotion").onchange=e=>document.body.classList.toggle("title-reduced-motion",e.target.checked);
 $("titleExit").onclick=()=>{titleStatus.textContent="You can close this tab to leave Auto Battle."};
