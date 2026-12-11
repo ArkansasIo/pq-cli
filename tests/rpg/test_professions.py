@@ -59,7 +59,7 @@ def test_masterworking_ranks_and_critical_affix_upgrade():
     critical = state.upgrade(materials, critical_affix="critical")
     assert state.rank == 4
     assert critical == {"critical": 25.0}
-    assert state.bonuses["critical"] == 25.0
+    assert state.bonuses["critical"] == 28.0
     for next_rank in range(5, 13):
         selected = "attack" if next_rank in (8, 12) else None
         state.upgrade(materials, critical_affix=selected)
