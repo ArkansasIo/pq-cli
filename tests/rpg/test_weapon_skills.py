@@ -23,8 +23,9 @@ def test_loadout_limit_and_stamina_recovery():
     loadout = WeaponLoadout("longsword", mastery=100)
     for item in ("longsword_rising_arc", "longsword_guard_break", "longsword_oath_counter"):
         loadout.equip(item)
+    loadout.equip("longsword_sunbreak")
     with pytest.raises(ValueError, match="full"):
-        loadout.equip("longsword_rising_arc_extra")
+        loadout.equip("longsword_rising_arc")
     loadout.stamina = 95
     assert loadout.recover_stamina(20) == 5
     with pytest.raises(ValueError):
