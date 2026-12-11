@@ -52,10 +52,14 @@ def test_masterworking_ranks_and_critical_affix_upgrade():
     assert state.bonuses["attack"] == 5.0
     state.upgrade(materials)
     state.upgrade(materials)
+    before_invalid = dict(materials)
+    with pytest.raises(ValueError):
+        state.upgrade(materials, critical_affix="missing")
+    assert materials == before_invalid
     critical = state.upgrade(materials, critical_affix="critical")
     assert state.rank == 4
-    assert critical == {"critical": 5.0}
-    assert state.bonuses["critical"] == 5.0
+    assert critical == {"critical": 25.0}
+    assert state.bonuses["critical"] == 25.0
     for _ in range(8):
         state.upgrade(materials)
     assert state.complete
