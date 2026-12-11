@@ -6,6 +6,13 @@ systems can be adopted independently without changing the legacy save format.
 
 from .achievements import Achievement, AchievementBook
 from .abilities import AbilityDef, AbilityKind, AbilityLoadout, AbilityState
+from .bestiary import (
+    BOSS_CATALOG, CREATURE_CATALOG, MECHANIC_CATALOG, REGION_CATALOG,
+    ArchbossEvent, BossDef, BossMechanic, BossPhaseDef, BossScale,
+    CreatureDef, CreatureFamily, CreatureRank, CreatureRole, EliteAffix,
+    Habitat, RegionDef, SpawnRule, bestiary_summary, eligible_bosses,
+    get_boss, get_creature, scale_boss, spawn_region,
+)
 from .character import Character
 from .combat import Attack, CombatEngine, CombatResult
 from .crafting import CraftingBook, Material, Recipe
