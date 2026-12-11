@@ -45,3 +45,11 @@ def test_navigation_covers_all_registered_game_modules():
     assert "groups=()=>window.PQGUI?.modules" in JS
     assert "window.PQGUI.navigate" in JS
     assert "data-gui-page" in JS
+
+def test_browser_workspace_seeds_major_endgame_catalogues():
+    assert "dungeons," in JS
+    assert "length:100" in JS
+    assert "length:9" in JS
+    assert "weaponNames.map" in JS
+    assert "pid===\"bags\"" in JS
+    assert "window.AutoBattleBridge.addItem" in JS
