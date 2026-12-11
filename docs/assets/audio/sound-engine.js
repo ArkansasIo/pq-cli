@@ -9,6 +9,8 @@
   let muted = false;
   let unlocked = false;
   const active = new Set();
+  let musicTimer = null;
+  let musicStep = 0;
 
   function ensure() {
     if (!AudioContextClass) return null;
@@ -80,6 +82,22 @@
     heal() { return sequence([[523, .13], [659, .13], [784, .2]], .11); },
     levelUp() { return sequence([[392, .12], [523, .12], [659, .12], [784, .28]], .13); },
     quest() { return sequence([[587, .1], [740, .1], [880, .22]], .1); },
+    music() {
+      const ctx = ensure();
+      if (!ctx || !unlocked) return false;
+      if (musicTimer !== null) return true;
+      // Original four-bar modal loop, synthesized from short oscillator notes.
+      const phrase = [220, 261.63, 329.63, 293.66, 196, 246.94, 293.66, 261.63];
+      musicTimer = window.setInterval(() => {
+        if (!muted) tone(phrase[musicStep % phrase.length], .42, { wave: "triangle", volume: .045 });
+        musicStep += 1;
+      }, 440);
+      return true;
+    },
+    stopMusic() {
+      if (musicTimer !== null) window.clearInterval(musicTimer);
+      musicTimer = null;
+    },
     ambient() {
       const ctx = ensure();
       if (!ctx || !unlocked) return false;
@@ -93,6 +111,7 @@
       return true;
     },
     stopAll() {
+      api.stopMusic();
       for (const node of active) { try { node.stop(); } catch (_) {} }
       active.clear();
     }
