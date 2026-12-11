@@ -1,3 +1,4 @@
+# ruff: noqa: F401
 """RPG/MMORPG domain framework for pqcli.
 
 The package is additive to the legacy Progress Quest simulation. Domain
