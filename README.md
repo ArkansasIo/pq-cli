@@ -19,7 +19,7 @@
 - Browser character creation and local progression.
 - Browser inventory, equipment, crafting, activities and save import/export.
 - Searchable equipment and item reference catalogue.
-- Responsive browser GUI with 12 modules, 61 detailed subpages and 244 contextual panel entry points.
+- Responsive browser GUI with 12 modules, 64 detailed subpages and 256 contextual panel entry points.
 - Expanded system dossiers, data dictionaries, mechanics notes, compatibility boundaries and persistent local QA checklists.
 - Local per-panel implementation notes and the `PQGUI.getSystemDossier` API.
 
@@ -30,6 +30,7 @@
 - Zones, biomes, quests, dungeons, raids, encounters and loot.
 - Creature bestiary, elite modifiers, bosses and Archboss encounter definitions.
 - Party, guild, social, PvP and MMO domain models.
+- Original 100-floor floating fortress campaign with weapon mastery and active techniques, party roles, guardian raids, floor events, hazards, reward ledgers and versioned progression saves.
 
 Some systems are structured domain data or interface foundations rather than fully connected gameplay. The browser edition is a static GitHub Pages application. Real-time multiplayer, accounts, cross-player chat, guild synchronization, matchmaking, shared trading and cloud persistence require a separately deployed authoritative backend.
 
@@ -95,6 +96,8 @@ See:
 - [Contribution guide](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 - [RPG/MMORPG roadmap](docs/RPG_MMO_ROADMAP.md)
+- [Floating fortress campaign](docs/FLOATING_FORTRESS_CAMPAIGN.md)
+- [Complete fortress system specification](docs/FORTRESS_SYSTEMS_COMPLETE.md)
 
 ## Content and licensing
 
