@@ -23,7 +23,7 @@
 <aside class="box menu"><h2>Command Navigation</h2><div id="nav">
 <details class="navgroup" open><summary>1. Home & Status</summary><div class="nav"><button data-page="overview" class="active">Overview dashboard</button></div></details>
 <details class="navgroup" open><summary>2. Character</summary><div class="nav"><button data-page="character">Attributes & stats</button><button data-page="skills">Skills & talents</button><button data-page="collections">Achievements & collections</button></div></details>
-<details class="navgroup"><summary>3. Inventory & Gear</summary><div class="nav"><button data-page="inventory">Inventory / bags</button><button data-page="equipment">Equipment slots</button></div></details>
+<details class="navgroup"><summary>3. Inventory & Gear</summary><div class="nav"><button data-page="inventory">Inventory / bags</button><button data-page="equipment">Equipment slots</button><button data-page="elden-catalog">Elden Ring catalogue</button></div></details>
 <details class="navgroup"><summary>4. Open World</summary><div class="nav"><button data-page="world">Zones & biomes</button><button data-page="story">Story campaign</button></div></details>
 <details class="navgroup"><summary>5. Activities</summary><div class="nav"><button data-page="dungeons">Dungeons</button><button data-page="trials">Trials</button><button data-page="raids">Raids</button></div></details>
 <details class="navgroup"><summary>6. Quests & Tasks</summary><div class="nav"><button data-page="quests">Quest journal</button></div></details>
@@ -147,4 +147,45 @@ $("saveSettings").onclick=()=>{s.settings.speed=Number($("speed").value);s.setti
 $("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify(s,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="progress-quest-browser-save.json";a.click();URL.revokeObjectURL(url);log("Save exported as JSON.")};
 $("importBtn").onclick=()=>$("importFile").click();$("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!data.name||!data.stats||!Array.isArray(data.items))throw Error();s={...clone(defaults),...data,stats:{...defaults.stats,...data.stats},materials:{...defaults.materials,...data.materials},skills:{...defaults.skills,...data.skills},settings:{...defaults.settings,...data.settings}};render();save(true);startTimer();log("Save imported successfully.")}catch{alert("That file does not look like a valid browser save.")}e.target.value=""};
 $("speed").onchange=()=>{}; 
+</script>
+<script>
+(()=> {
+  const nav=document.querySelector('#nav');
+  const page=document.createElement('section');
+  page.className='box page';
+  page.id='page-elden-catalog';
+  page.hidden=true;
+  page.innerHTML='<h2>Elden Ring Equipment & Item Catalogue</h2><p class="small">Browse named weapons, armor sets, talismans, spells, consumables and crafting materials. This is a fan-made reference catalogue, not an official exhaustive database.</p><div class="row"><input id="erSearch" type="search" placeholder="Search catalogue..." aria-label="Search catalogue"><select id="erCategory" aria-label="Catalogue category"><option value="all">All categories</option></select></div><p id="erCount" class="small"></p><div id="erResults" class="content-list"></div>';
+  document.querySelector('.maincol').append(page);
+  const group=document.createElement('details');group.className='navgroup';group.open=false;
+  group.innerHTML='<summary>12. Equipment Reference</summary><div class="nav"><button data-page="elden-catalog">Elden Ring catalogue</button></div>';
+  nav.append(group);
+  const dataUrl=new URL('elden-ring-catalog.json',document.currentScript.src||location.href);
+  let catalog={categories:{}};
+  const search=document.getElementById('erSearch'), category=document.getElementById('erCategory');
+  const results=document.getElementById('erResults'), count=document.getElementById('erCount');
+  function render(){
+    const q=search.value.trim().toLowerCase(), selected=category.value;
+    const rows=[];
+    Object.entries(catalog.categories||{}).forEach(([kind,names])=>{
+      if(selected!=='all'&&selected!==kind)return;
+      names.forEach(name=>{if(!q||name.toLowerCase().includes(q))rows.push({kind,name})});
+    });
+    count.textContent=rows.length+' entries';
+    results.innerHTML=rows.map(x=>'<article class="item"><div><strong>'+x.name.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</strong><p class="small">'+x.kind+'</p></div><span class="badge">Reference</span></article>').join('')||'<p class="small">No matching entries.</p>';
+  }
+  fetch(dataUrl).then(r=>{if(!r.ok)throw Error('Catalogue could not be loaded');return r.json()}).then(d=>{
+    catalog=d;
+    Object.keys(d.categories||{}).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;category.append(o)});
+    render();
+  }).catch(()=>{count.textContent='Catalogue data failed to load. Refresh the page to retry.'});
+  search.addEventListener('input',render);category.addEventListener('change',render);
+  nav.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-page="elden-catalog"]');if(!b)return;
+    document.querySelectorAll('.page').forEach(el=>el.hidden=el!==page);
+    document.querySelectorAll('#nav button').forEach(el=>el.classList.toggle('active',el===b));
+    document.getElementById('pageTitle').textContent='Elden Ring Catalogue';
+    document.getElementById('pageDesc').textContent='Weapons, armor, talismans, spells and items reference.';
+  });
+})();
 </script></body></html>
