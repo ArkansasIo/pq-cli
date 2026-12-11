@@ -98,4 +98,10 @@
     }
   };
   window.PQAudio = Object.freeze(api);
+  // Browsers require a user gesture. Unlock on the first pointer interaction,
+  // then provide a quiet UI tick for buttons without coupling to game logic.
+  document.addEventListener("pointerdown", () => { api.unlock(); }, { once: true });
+  document.addEventListener("click", event => {
+    if (event.target && event.target.closest && event.target.closest("button") && unlocked) api.ui();
+  }, true);
 })();
