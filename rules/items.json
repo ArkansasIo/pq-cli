@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "catalog_id": "items",
+  "source": {
+    "kind": "original",
+    "license": "Original ArkansasIo game data",
+    "attribution": "Auto Battle / ArkansasIo",
+    "notes": "Original game data; no paid sourcebook text or artwork."
+  },
+  "records": [
+    {
+      "id": "item_skyiron_longsword",
+      "name": "Skyiron Longsword",
+      "kind": "weapon",
+      "slot": "main_hand",
+      "rarity": "rare",
+      "level": 12
+    },
+    {
+      "id": "item_moonveil_mail",
+      "name": "Moonveil Mail",
+      "kind": "armor",
+      "slot": "chest",
+      "rarity": "epic",
+      "level": 28
+    },
+    {
+      "id": "item_emberglass_charm",
+      "name": "Emberglass Charm",
+      "kind": "talisman",
+      "slot": "charm",
+      "rarity": "legendary",
+      "level": 45
+    },
+    {
+      "id": "item_wayfarer_tonic",
+      "name": "Wayfarer Tonic",
+      "kind": "consumable",
+      "rarity": "uncommon",
+      "stack_limit": 20
+    }
+  ]
+}
