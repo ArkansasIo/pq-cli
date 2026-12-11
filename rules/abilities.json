@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "catalog_id": "abilities",
+  "source": {
+    "kind": "original",
+    "license": "Original ArkansasIo game data",
+    "attribution": "Auto Battle / ArkansasIo",
+    "notes": "Original game data; no paid sourcebook text or artwork."
+  },
+  "records": [
+    {
+      "id": "strength",
+      "name": "Strength",
+      "index": 1,
+      "used_for": [
+        "checks",
+        "saving_throws",
+        "derived_stats"
+      ]
+    },
+    {
+      "id": "dexterity",
+      "name": "Dexterity",
+      "index": 2,
+      "used_for": [
+        "checks",
+        "saving_throws",
+        "derived_stats"
+      ]
+    },
+    {
+      "id": "constitution",
+      "name": "Constitution",
+      "index": 3,
+      "used_for": [
+        "checks",
+        "saving_throws",
+        "derived_stats"
+      ]
+    },
+    {
+      "id": "intelligence",
+      "name": "Intelligence",
+      "index": 4,
+      "used_for": [
+        "checks",
+        "saving_throws",
+        "derived_stats"
+      ]
+    },
+    {
+      "id": "wisdom",
+      "name": "Wisdom",
+      "index": 5,
+      "used_for": [
+        "checks",
+        "saving_throws",
+        "derived_stats"
+      ]
+    },
+    {
+      "id": "charisma",
+      "name": "Charisma",
+      "index": 6,
+      "used_for": [
+        "checks",
+        "saving_throws",
+        "derived_stats"
+      ]
+    }
+  ]
+}
