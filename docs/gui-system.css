@@ -239,3 +239,140 @@ main{max-width:1500px;padding:10px 16px}
 .gui-detail-grid>.ab-character-top,.gui-detail-grid>.ab-top-detail{grid-column:1/-1;width:100%;min-width:0}
 .gui-detail-grid>.ab-character-top{order:-2;margin:0 0 2px}
 .gui-detail-grid>.ab-top-detail{order:-1}
+
+
+/* World-of-Warcraft-inspired Progress Quest interface skin.
+   Keeps the existing Progress Quest simulation and navigation intact. */
+:root{
+  --bg:#090b0e;--panel:#191a1c;--line:#665437;--text:#e7dfcb;
+  --muted:#b7ad98;--accent:#d6b46e;--gold:#f0cf78;--green:#74b96e;--red:#c96c5f;
+}
+html{background:#080a0d}
+body{
+  background:
+    radial-gradient(ellipse at 50% -15%,#5a482b44,transparent 52%),
+    repeating-linear-gradient(135deg,#ffffff04 0 1px,transparent 1px 4px),
+    #090b0e;
+  color:var(--text);
+  font-family:Georgia,"Times New Roman",serif;
+}
+main{max-width:1720px}
+#game .shelltop{
+  background:linear-gradient(180deg,#29251d,#121416);
+  border:1px solid #927448;border-bottom:2px solid #b08c50;
+  box-shadow:inset 0 1px #ffffff18,0 4px 16px #0009;
+  color:#e8d7ad;
+}
+#game .layout{gap:12px!important}
+#game .layout>.menu{
+  background:
+    linear-gradient(180deg,#29241b,#151515 42%,#101317),
+    #171717;
+  border:1px solid #8d7145;
+  box-shadow:inset 0 1px #ffffff18,0 8px 24px #0009;
+  border-radius:5px;
+}
+#game .menu h2,#game .box h2{
+  color:#e5c77f;text-shadow:0 1px #000;
+  border-bottom:1px solid #79613c;
+  letter-spacing:.045em;
+}
+#game .navgroup{
+  border:1px solid #55462e;
+  background:linear-gradient(180deg,#24211c,#171819);
+  margin:6px 0;padding:4px;
+}
+#game .navgroup summary{
+  color:#e0c17b;font-weight:bold;letter-spacing:.035em;
+}
+#game .nav button{
+  background:linear-gradient(180deg,#38342c,#1c1d1d);
+  border:1px solid #5f523b;border-radius:3px;
+  color:#d7d0c0;text-align:left;
+  box-shadow:inset 0 1px #ffffff12;
+  transition:background .15s,border-color .15s,color .15s;
+}
+#game .nav button:hover,#game .nav button:focus-visible{
+  background:linear-gradient(180deg,#645234,#34291b);
+  border-color:#d1ad69;color:#fff0c5;outline:none;
+}
+#game .nav button.active{
+  background:linear-gradient(180deg,#80653a,#3c2e1b);
+  border-color:#e0bc70;color:#fff2c9;
+  box-shadow:inset 0 1px #fff4c0,0 0 8px #d0a34a30;
+}
+#game .maincol>.box,#game .box.page{
+  background:
+    linear-gradient(145deg,#28251fdd,#17191bdd 60%,#111418ee),
+    #17191c;
+  border:1px solid #806640;border-radius:5px;
+  box-shadow:inset 0 1px #ffffff13,0 7px 20px #0008;
+}
+#game .metric{
+  background:linear-gradient(180deg,#28251f,#121518);
+  border:1px solid #675538;border-radius:3px;
+  box-shadow:inset 0 1px #ffffff12;
+}
+#game .metric strong{color:#f0d99e}
+#game .bar{background:#090b0d;border:1px solid #514735;border-radius:2px;height:10px}
+#game .fill{background:linear-gradient(180deg,#a8d77f,#477d43);box-shadow:0 0 7px #7cb85a55}
+#game #hpbar{background:linear-gradient(180deg,#ee8b7c,#8c2927)}
+#game #xpbar{background:linear-gradient(180deg,#d8bd70,#80602d)}
+#game .badge{
+  border:1px solid #a88952;border-radius:3px;
+  background:linear-gradient(180deg,#3a3020,#191817);
+  color:#f1d590;padding:4px 9px;
+}
+#game .item{
+  background:linear-gradient(100deg,#25231e,#141719);
+  border:1px solid #554a37;border-radius:3px;
+}
+#game .item:hover{border-color:#b99659}
+#game button{
+  background:linear-gradient(180deg,#5a4a31,#29231b);
+  border:1px solid #987849;border-radius:3px;color:#f0e4c8;
+  box-shadow:inset 0 1px #ffffff1c;
+}
+#game button:hover{background:linear-gradient(180deg,#80683d,#40301d);border-color:#e2c27b;color:#fff3d0}
+#game input,#game select,#game textarea{
+  background:#101214;border:1px solid #76603e;color:#eee4ce;border-radius:2px;
+}
+#game .log{
+  background:linear-gradient(180deg,#0b0e11,#171717);
+  border:1px solid #4e432f;border-radius:3px;padding:8px;
+}
+#game .entry{border-bottom:1px dotted #66563b}
+#game .shellfoot{
+  background:linear-gradient(90deg,#191816,#292319,#191816);
+  border:1px solid #6d5634;border-top:2px solid #b18b50;
+  color:#c7b99c;
+}
+#page-gui-workspace .gui-workspace{gap:10px}
+#page-gui-workspace .gui-page-head,
+#page-gui-workspace .gui-page-intro,
+#page-gui-workspace .gui-panel{
+  background:linear-gradient(145deg,#28241d,#141719);
+  border-color:#75603e;
+}
+#page-gui-workspace .gui-subnav button{
+  background:linear-gradient(180deg,#393126,#1a1b1b);
+  border:1px solid #725b37;color:#e4d7ba;
+}
+#page-gui-workspace .gui-subnav button[aria-current=page]{
+  background:linear-gradient(180deg,#80663b,#392b1b);
+  border-color:#e0bd75;color:#fff0c6;
+}
+#page-gui-workspace .gui-detail-card{
+  background:linear-gradient(145deg,#24211c,#141719);
+  border-color:#655238;border-top-color:#c6a264;
+}
+#guiDrawer .gui-drawer{
+  background:linear-gradient(180deg,#29251e,#111519);
+  border-left:2px solid #b18b50;
+}
+#game .hint{background:#191714;border-left-color:#c4a064;color:#c9bea7}
+@media(max-width:760px){
+  #game .layout>.menu{max-height:38vh}
+  #game .navgroup summary{font-size:.84rem}
+  #game .nav button{font-size:.78rem}
+}
