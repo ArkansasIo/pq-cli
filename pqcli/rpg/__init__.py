@@ -82,3 +82,11 @@ from .endgame_content import (
     dungeon_bosses, get_dungeon, get_raid, mythic_plus_affixes, raid_bosses,
     validate_endgame_catalogs,
 )
+
+from .professions import (
+    PROFESSION_BY_ID, PROFESSION_CATALOG, PRIMARY_PROFESSIONS,
+    SECONDARY_PROFESSIONS, TEMPERING_RECIPES, MasterworkState,
+    ProfessionBook, ProfessionDef, ProfessionId, ProfessionProgress,
+    ProfessionType, TemperedAffix, TemperingCategory, TemperingRecipe,
+    TemperingState, profession_summary,
+)
