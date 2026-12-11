@@ -56,6 +56,11 @@ from .stat_framework import (
     power_units, proc_value,
 )
 from .stats import Attributes, CombatStats, ResourcePool
+from .weapon_system import (
+    CLASS_WEAPON_PROFICIENCIES, WEAPON_CLASS_CATALOG, WeaponCategory,
+    WeaponClassDef, can_equip_weapon, weapon_class_summary,
+    weapon_classes_for_class, validate_weapon_catalog,
+)
 from .world import Biome, World, Zone
 
 __all__ = [name for name in globals() if not name.startswith("_")]
