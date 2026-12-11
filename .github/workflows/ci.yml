@@ -28,6 +28,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validate API console JavaScript
+        run: node --check docs/api-console.js
+      - name: Validate browser API client JavaScript
+        run: node --check docs/api-client.js
       - name: Validate GUI system JavaScript
         run: node --check docs/gui-system.js
       - name: Validate GUI content JavaScript
