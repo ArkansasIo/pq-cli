@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="title desc">
+<title id="title">Original fantasy RPG archetype icon sheet</title>
+<desc id="desc">Eight abstract fantasy class emblems in a four by two grid.</desc>
+<defs>
+  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#f4dfa0"/><stop offset="1" stop-color="#8b6330"/></linearGradient>
+  <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#dbe6ed"/><stop offset="1" stop-color="#526575"/></linearGradient>
+  <linearGradient id="violet" x2="0" y2="1"><stop stop-color="#d9b6ff"/><stop offset="1" stop-color="#57377f"/></linearGradient>
+</defs>
+<rect width="640" height="320" rx="18" fill="#151923"/>
+<g fill="#222b3a" stroke="#6d7788" stroke-width="3">
+  <path d="M20 20h130v130H20zM180 20h130v130H180zM340 20h130v130H340zM500 20h120v130H500zM20 170h130v130H20zM180 170h130v130H180zM340 170h130v130H340zM500 170h120v130H500z"/>
+</g>
+<g stroke="url(#gold)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M85 43v80M52 83h66M60 55l50 55M110 55L60 110"/>
+  <path d="M245 43l-24 52h24l-12 28 35-54h-25l15-26z"/>
+  <path d="M405 45l-35 35 35 35 35-35zM405 57v46"/>
+  <path d="M560 48v72M528 84h64M536 59l48 50"/>
+</g>
+<g stroke="url(#steel)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M55 205q30-28 60 0l-30 70zM85 205v70M48 232h74"/>
+  <path d="M210 220q35-45 70 0l-35 48zM225 212l20-20 20 20"/>
+  <path d="M370 205l35 65 35-65M385 230h40M405 198v74"/>
+  <path d="M530 215q30-28 60 0l-30 50zM560 193v78M530 230h60"/>
+</g>
+<g fill="url(#violet)" opacity=".9">
+  <circle cx="85" cy="82" r="10"/><circle cx="245" cy="80" r="9"/>
+  <circle cx="405" cy="80" r="9"/><circle cx="560" cy="83" r="9"/>
+  <circle cx="85" cy="235" r="8"/><circle cx="245" cy="238" r="8"/>
+  <circle cx="405" cy="238" r="8"/><circle cx="560" cy="238" r="8"/>
+</g>
+</svg>
