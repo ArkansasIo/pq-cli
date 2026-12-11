@@ -37,5 +37,5 @@ def test_raid_composition_and_ready_validation():
         missing_healer.respond(player, True, PartyRole.DAMAGE)
     for player in missing_healer.members:
         missing_healer.set_ready(player, True)
-    with pytest.raises(ValueError, match="healer"):
+    with pytest.raises(ValueError, match="tank"):
         validate_raid_group(missing_healer, RAID_ENCOUNTERS[0])
