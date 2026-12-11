@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0e12"><title>Auto Battle · API Console</title><link rel="stylesheet" href="api-console.css"></head>
+<body><div class="api-shell">
+<aside class="api-sidebar"><div class="brand"><div class="brand-mark">A</div><div><strong>AUTO BATTLE</strong><small>DEVELOPER CONSOLE</small></div></div>
+<div class="side-nav"><div class="side-label">Workspace</div><button class="side-link active">⌘ <span>API Explorer</span></button><button class="side-link" id="homeLink">◈ <span>Return to game</span></button><div class="side-label">Resources</div><button class="side-link" id="docsLink">↗ <span>API source & contracts</span></button></div>
+<div class="side-foot">API CONSOLE · v1<br>Browser request workbench</div></aside>
+<main class="api-main"><header class="topbar"><div class="crumb">Auto Battle / <b>Developer tools / API Explorer</b></div><div class="top-actions"><span class="status"><i class="dot" id="connectionDot"></i><span id="connectionText">Not connected</span></span><button class="button" id="homeLinkTop" onclick="location.href='game.html'">Back to game</button></div></header>
+<div class="eyebrow">Developer workspace · REST interface</div><h1 class="page-title">API Explorer</h1><p class="intro">Inspect the game service, configure an API host, authenticate, and execute supported endpoints. Requests are sent directly from this browser to your configured server.</p>
+<div class="field"><label for="baseUrl">API base URL</label><input id="baseUrl" value="http://127.0.0.1:8420" spellcheck="false"><span class="hint">Example: http://127.0.0.1:8420 · Your API server must be running and allow this page's origin.</span></div>
+<div class="stats"><div class="stat"><small>Documented endpoints</small><strong>12</strong></div><div class="stat"><small>Last HTTP status</small><strong id="lastStatus">—</strong></div><div class="stat"><small>Last response time</small><strong id="lastLatency">—</strong></div></div>
+<div class="workbench"><section class="card"><div class="card-head"><h2>Endpoint library</h2><span class="hint">12 routes</span></div><div class="card-body"><input id="endpointSearch" class="search" placeholder="Filter endpoints…"><div id="endpointList" class="endpoint-list"></div></div></section>
+<section class="card"><div class="card-head"><h2>Request workbench</h2><span class="hint">REST · JSON</span></div><div class="detail"><div class="detail-head"><div><h2 class="detail-title" id="detailTitle">Health check</h2><p class="detail-desc" id="detailDesc"></p></div></div>
+<div class="path-line"><span class="method get" id="methodTag">GET</span><code id="pathText">/health</code><span class="status" id="authText">Public endpoint</span></div>
+<div id="pathInputs"></div>
+<div class="field" id="authField"><label for="bearerToken">Bearer token</label><input id="bearerToken" type="password" placeholder="Paste access token from login response" autocomplete="off"><div class="row"><button class="button" id="clearToken" type="button">Clear token</button><span class="hint">Token stays in this page only; it is not saved to local storage.</span></div></div>
+<div class="field hidden" id="bodyField"><label for="bodyJson">JSON request body</label><textarea id="bodyJson" spellcheck="false"></textarea></div>
+<div class="request-actions"><button class="button primary" id="sendBtn" type="button">Send request</button><button class="button" id="copyCurl" type="button">Copy cURL</button></div>
+<div class="callout"><strong>Development server note.</strong> Current Python API keeps accounts, sessions and characters in process memory. Restarting the server clears this state; MySQL schema/repository work is not yet wired into the HTTP request lifecycle. Use test accounts only.</div>
+<div class="response"><div class="response-head"><strong>Response</strong><span class="hint">JSON payload</span></div><div id="responseBox"><div class="response-empty">No response yet. Configure the API address and send a request.</div></div></div>
+</div></section></div>
+<footer class="footer"><span>Auto Battle · ArkansasIo</span><span>API Console · Does not imply production availability</span></footer></main></div><script src="api-console.js" defer></script></body></html>
