@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .fortress_climb import DeathMode, FortressProgress, WeaponSkillProgress
+from .fortress_climb import FortressProgress, WeaponSkillProgress
 from .fortress_rewards import RewardLedger
 from .weapon_skills import WeaponLoadout
 
