@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "catalog_id": "combat",
+  "source": {
+    "kind": "original",
+    "license": "Original ArkansasIo game data",
+    "attribution": "Auto Battle / ArkansasIo",
+    "notes": "Original game data; no paid sourcebook text or artwork."
+  },
+  "records": [
+    {
+      "id": "turn_action_economy",
+      "actions": [
+        "action",
+        "bonus_action",
+        "reaction",
+        "movement"
+      ],
+      "turn_based": true
+    },
+    {
+      "id": "damage_resolution",
+      "stages": [
+        "accuracy",
+        "defense",
+        "resistance",
+        "mitigation",
+        "barrier",
+        "health"
+      ],
+      "server_authoritative": true
+    },
+    {
+      "id": "control_diminishing_returns",
+      "enabled": true,
+      "reset_policy": "encounter_end",
+      "categories": [
+        "stun",
+        "root",
+        "fear",
+        "silence",
+        "charm"
+      ]
+    }
+  ]
+}
