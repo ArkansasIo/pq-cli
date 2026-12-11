@@ -11,8 +11,7 @@ share names. Each item carries separate PvE and PvP stat tables, and a
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from enum import StrEnum
-
+from .compat import StrEnum
 from .enums import DamageType, EquipmentSlot, Rarity
 from .stat_framework import SubStatId, power_units, proc_value
 
