@@ -11,9 +11,10 @@ KEY_PATTERN = r"^([a-zA-Z0-9_]+):\["
 
 
 def test_every_side_menu_page_has_a_system_dossier():
-    specs = re.search(r"const specs=\[(.*?)\];", GUI, re.S)
-    assert specs is not None
-    modules = re.findall(r'"([^"]+)","([^"]+)","([^"]+)"', specs.group(1))
+    specs_start = GUI.index("const specs=[")
+    specs_end = GUI.index("const modules=", specs_start)
+    specs = GUI[specs_start:specs_end]
+    modules = re.findall(r'"([^"]+)","([^"]+)","([^"]+)"', specs)
     page_ids = {
         entry.split(":", 1)[0]
         for _, _, raw_pages in modules
