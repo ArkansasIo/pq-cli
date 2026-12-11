@@ -59,7 +59,13 @@ seed.records={
  weaponarts:weaponNames.map((name,i)=>({id:"weapon-mastery-"+(i+1),name:name+" Mastery",category:name,level:1,rank:"Novice",status:"Available"})),
  progression:Array.from({length:12},(_,i)=>({id:"level-band-"+(i+1),name:"Band "+(i+1),level:(i*60+1)+"–"+((i+1)*60),milestone:(i+1)*60,status:i===0?"Active":"Locked"})),
  professions:["Alchemy","Blacksmithing","Enchanting","Engineering","Herbalism","Inscription","Jewelcrafting","Leatherworking","Mining","Skinning","Tailoring","Cooking","Fishing","Archaeology"].map(name=>({id:"profession-"+name.toLowerCase(),name,category:["Cooking","Fishing","Archaeology"].includes(name)?"Secondary":["Herbalism","Mining","Skinning"].includes(name)?"Gathering":"Crafting",skill:1,status:"Novice"})),
- trials:Array.from({length:10},(_,i)=>({id:"trial-"+(i+1),name:"Ascendant Trial "+(i+1),level:(i+1)*60,status:"Available"}))
+ trials:Array.from({length:10},(_,i)=>({id:"trial-"+(i+1),name:"Ascendant Trial "+(i+1),level:(i+1)*60,status:"Available"})),
+ fortressraids:Array.from({length:10},(_,i)=>({id:"fortress-guardian-"+(i+1),name:"Guardian of Floor "+((i+1)*10),level:(i+1)*60,party:8,status:"Available"})),
+ fortressevents:["Escort the Wayfinder","Defend the Rune Anchor","Recover the Lost Relic","Survive the Void Storm","Protect the Forge","Seal the Rift","Hunt the Floor Stalker","Restore the Beacon","Rescue the Expedition","Challenge the Guardian's Herald"].map((name,i)=>({id:"fortress-event-"+(i+1),name,category:["Escort","Defense","Relic","Survival","Defense","Rift","Hunt","Recovery","Rescue","Challenge"][i],level:(i+1)*10,status:"Available"})),
+ spellbook:[
+ ["Warding Rune","Abjuration","Shield","Mana",12,8],["Solar Lance","Celestial","Damage","Faith",18,5],["Void Snare","Void","Control","Essence",22,12],["Tempest Chain","Storm","Damage","Mana",25,7],["Blood Price","Blood","Hybrid","Health",10,15],["Wild Recovery","Nature","Healing","Nature",20,10],["Hourglass Step","Chronomancy","Mobility","Mana",16,14],["Grave Call","Necromancy","Summon","Soul",30,30],["Mirror Double","Illusion","Utility","Mana",14,20],["Mind Lull","Enchantment","Control","Inspiration",16,16],["Arcane Burst","Evocation","Damage","Mana",20,6],["Waygate","Conjuration","Mobility","Mana",35,60],["True Sight","Divination","Utility","Focus",8,25],["Stone Skin","Transmutation","Shield","Mana",15,18],["Infernal Brand","Infernal","Damage","Soul",24,9],["Rune Shatter","Runic","Damage","Essence",18,8]
+ ].map((x,i)=>({id:"spell-"+(i+1),name:x[0],school:x[1],form:x[2],resource:x[3],cost:x[4],cooldown:x[5],status:"Known"})),
+ ranks:["Adventurer","Arena","Guild","Profession"].map((name,i)=>({id:"rank-track-"+(i+1),name,track:name,points:0,status:"Available"}))
 };
 let data;
 try{data=JSON.parse(localStorage.getItem(KEY)||"null")||structuredClone(seed)}catch{data=JSON.parse(JSON.stringify(seed))}
